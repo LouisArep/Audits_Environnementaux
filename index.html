@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#006878">
+<meta name="theme-color" content="#046A88">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,27 +13,34 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Lato',sans-serif;background:#f0f4f5;color:#1a1a1a;font-size:15px;-webkit-tap-highlight-color:transparent}
-:root{--teal:#006878;--teal-dark:#004e5c;--teal-light:#e0f0f3;--teal-mid:#b2d8e0;--grey:#f5f7f8;--border:#dde3e5;--text:#1a2a2e;--muted:#6b8a90}
+:root{--teal:#046A88;--teal-dark:#035570;--teal-light:#e0f0f3;--teal-mid:#b2d8e0;--grey:#f5f7f8;--border:#dde3e5;--text:#1a2a2e;--muted:#6b8a90}
 .screen{display:none;min-height:100vh;flex-direction:column}
 .screen.active{display:flex}
 .header{background:var(--teal);padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
 .header h1{font-size:16px;font-weight:700;flex:1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back-btn{background:none;border:none;font-size:22px;cursor:pointer;color:#fff;padding:0 6px}
+.icon-btn{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
 .content{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px}
+.footer-bar{padding:16px;padding-top:0;display:flex;flex-direction:column;gap:8px}
 .card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px}
+.card-title{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
 label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:'Lato',sans-serif;color:var(--text);background:#fff}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-textarea{resize:vertical;min-height:64px}
+textarea{resize:vertical;min-height:44px}
 .btn{display:block;width:100%;padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:none;text-align:center;font-family:'Lato',sans-serif}
 .btn-primary{background:var(--teal);color:#fff}
 .btn-primary:active{background:var(--teal-dark)}
 .btn-secondary{background:#fff;border:1px solid var(--border);color:var(--text)}
-.cat-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:8px}
-.cat-card:active{background:var(--teal-light)}
-.cat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;color:#fff;letter-spacing:0}
+.btn-danger{background:#fff;border:1px solid #ffcdd2;color:#b71c1c}
+.btn-small{background:var(--teal-light);border:1px solid var(--teal-mid);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--teal-dark);font-family:'Lato',sans-serif;font-weight:700}
+.btn-small-danger{background:#fff;border:1px solid #ffcdd2;color:#b71c1c;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700}
+.list-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:8px}
+.list-card:active{background:var(--teal-light)}
+.cat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:#fff}
 .cat-info{flex:1;min-width:0}
 .cat-title{font-weight:700;font-size:14px;color:var(--text)}
+.cat-sub{font-size:12px;color:var(--muted);margin-top:1px}
 .badge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
 .badge-ok{background:#e6f4ea;color:#1e6e35}
 .badge-warn{background:#fff4e0;color:#b85c00}
@@ -43,15 +50,20 @@ textarea{resize:vertical;min-height:64px}
 .progress-bar{height:5px;background:var(--teal-mid);border-radius:3px;overflow:hidden;margin-top:7px}
 .progress-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .3s}
 .item-block{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px;margin-bottom:10px}
-.item-title{font-weight:700;font-size:14px;color:var(--text);margin-bottom:10px;line-height:1.4}
+.item-title{font-weight:700;font-size:14px;color:var(--text);margin-bottom:6px;line-height:1.4}
 .sub-item{font-size:13px;color:var(--muted);margin-bottom:8px}
-.status-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.remark{border-left:3px solid #000;padding:2px 0 2px 10px;margin:10px 0 14px}
+.status-row,.marche-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
 .status-btn{padding:6px 10px;border-radius:20px;border:1px solid var(--border);font-size:11px;cursor:pointer;background:#fff;color:#555;font-weight:700;font-family:'Lato',sans-serif;white-space:nowrap}
 .status-btn.s-NC{border-color:#ef5350;color:#b71c1c;background:#fdecea}
 .status-btn.s-AM{border-color:#ff9800;color:#b85c00;background:#fff4e0}
 .status-btn.s-C{border-color:#4caf50;color:#1e6e35;background:#e6f4ea}
 .status-btn.s-NV{border-color:#90a4ae;color:#546e7a;background:#f5f7f8}
 .status-btn.s-NN{border-color:#b0bec5;color:#78909c;background:#f5f7f8}
+.marche-chip{display:inline-block;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif;border:2px solid}
+.item-block.drop-over{outline:3px dashed var(--teal);outline-offset:-3px;background:var(--teal-light)}
+.drop-hint{font-size:11px;color:var(--muted);margin-top:6px;display:none}
+@media (pointer:fine){.drop-hint{display:block}}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .photo-thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--border);cursor:pointer}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2a2e;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;font-family:'Lato',sans-serif;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
@@ -63,27 +75,25 @@ input[type=file]{display:none}
 .setup-hero h1{color:#fff;font-size:22px;font-weight:700;margin-bottom:6px}
 .setup-hero p{color:rgba(255,255,255,.8);font-size:14px}
 .optional-tag{font-size:10px;background:#f0f4f5;color:var(--muted);border-radius:4px;padding:1px 5px;margin-left:6px;font-weight:400;text-transform:none;letter-spacing:0}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.row{display:flex;align-items:center;gap:8px}
+.ck-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0f2f3}
+.ck-item input[type=text]{padding:6px 10px;font-size:13px}
+.ck-item.hidden input[type=text]{color:#aaa;text-decoration:line-through}
+@media (min-width:900px){.screen>.content,.screen>.footer-bar{max-width:820px;width:100%;margin:0 auto}}
 </style>
 </head>
 <body>
 
 <div class="toast" id="toast"></div>
 
-<!-- SCREEN: Compat -->
+<!-- Navigateur non compatible -->
 <div class="screen" id="s-compat">
   <div class="content" style="justify-content:center;align-items:center;min-height:100vh">
     <div class="card" style="text-align:center;padding:32px 20px">
       <div style="font-size:32px;font-weight:700;color:var(--teal);margin-bottom:16px">!</div>
       <h2 style="font-size:17px;font-weight:700;margin-bottom:10px">Navigateur non compatible</h2>
-      <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px">Cette application nécessite <strong>Chrome</strong> ou <strong>Edge</strong> pour fonctionner sur Android.</p>
-      <div style="background:var(--grey);border-radius:10px;padding:14px;text-align:left;margin-bottom:20px">
-        <div style="font-size:13px;font-weight:700;margin-bottom:8px">Comment faire :</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.9">
-          1. Installez <strong>Chrome</strong> ou <strong>Edge</strong> depuis le Play Store<br>
-          2. Ouvrez le fichier <code style="background:#dde3e5;padding:1px 5px;border-radius:4px">audit.html</code> avec ce navigateur<br>
-          3. Relancez l'application
-        </div>
-      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px">Cette application nécessite <strong>Chrome</strong> ou <strong>Edge</strong>.</p>
       <div style="display:flex;flex-direction:column;gap:8px">
         <a href="https://play.google.com/store/apps/details?id=com.android.chrome" style="display:block;padding:12px;background:var(--teal);color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">Télécharger Chrome</a>
         <a href="https://play.google.com/store/apps/details?id=com.microsoft.emmx" style="display:block;padding:12px;background:#fff;border:1px solid var(--border);color:var(--text);border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">Télécharger Edge</a>
@@ -92,7 +102,7 @@ input[type=file]{display:none}
   </div>
 </div>
 
-<!-- SCREEN: Setup -->
+<!-- Choix du dossier -->
 <div class="screen" id="s-setup">
   <div class="setup-hero">
     <div style="font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:14px">Suivi environnemental</div>
@@ -102,129 +112,197 @@ input[type=file]{display:none}
   <div class="content" style="padding-top:20px">
     <div class="card">
       <div id="setup-prev" style="display:none;font-size:13px;color:var(--muted);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)"></div>
-      <p style="font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6">Choisissez le dossier de travail pour stocker les audits et photos.<br><strong style="color:var(--text)">Exemple :</strong> Documents / Audits_Environnement</p>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6">Choisissez le dossier de travail. Chaque opération y aura son propre sous-dossier (visites, photos, marchés, checklist).<br><strong style="color:var(--text)">Exemple :</strong> Documents / Audits_Environnement</p>
       <button class="btn btn-primary" onclick="setupFolder()">Choisir un dossier de travail</button>
     </div>
     <div class="card" style="text-align:center;color:var(--muted);font-size:13px;padding:18px">
-      Données stockées uniquement sur votre téléphone.<br>Aucune connexion internet requise.
+      Données stockées uniquement sur votre appareil.<br>Aucune connexion internet requise.
     </div>
   </div>
 </div>
 
-<!-- SCREEN: Paramètres -->
+<!-- Paramètres généraux -->
 <div class="screen" id="s-settings">
   <div class="header">
-    <button class="back-btn" onclick="navigate('s-home')">←</button>
+    <button class="back-btn" onclick="goUp()">←</button>
     <h1>Paramètres</h1>
   </div>
   <div class="content">
     <div class="card">
-      <div style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Dossier de travail</div>
+      <div class="card-title">Dossier de travail</div>
       <div id="settings-folder-name" style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px"></div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5">Le dossier doit être re-sélectionné à chaque session (limite du navigateur). Le nom est mémorisé.</div>
-      <button class="btn btn-primary" onclick="setupFolderFromSettings()">Changer de dossier</button>
+      <div class="hint" style="margin-bottom:14px">Le dossier doit être re-sélectionné à chaque session (limite du navigateur). Le nom est mémorisé.</div>
+      <button class="btn btn-primary" onclick="setupFolder(true)">Changer de dossier</button>
     </div>
-    <div class="card">
-      <div style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px">Entreprises intervenantes</div>
-      <div id="settings-entreprises"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
-        <input type="color" id="settings-entreprise-color" value="#006878" style="width:38px;height:38px;padding:2px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fff;flex-shrink:0">
-        <input type="text" id="settings-entreprise-input" placeholder="Nom de l'entreprise" style="flex:1" onkeydown="if(event.key==='Enter') addEntreprise()">
-        <button onclick="addEntreprise()" style="background:var(--teal);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif;white-space:nowrap">Ajouter</button>
-      </div>
+    <div class="card hint">
+      Les marchés et la checklist se règlent <strong>par opération</strong> : ouvrez une opération, puis « Marchés et checklist ».<br><br>
+      Pour confier une opération à un collègue : copiez son sous-dossier dans son propre dossier de travail.
     </div>
-    <div class="card" style="text-align:center;color:var(--muted);font-size:13px;padding:18px">
-      Version 1.1 — Audit Environnemental Chantier
-    </div>
+    <div class="card" style="text-align:center;color:var(--muted);font-size:13px;padding:18px">Version 2.2 — Audit Environnemental Chantier</div>
   </div>
 </div>
 
-<!-- SCREEN: Home -->
+<!-- Accueil : opérations -->
 <div class="screen" id="s-home">
   <div class="header">
-    <h1>Mes audits</h1>
-    <button class="btn btn-primary" style="width:auto;padding:8px 14px;font-size:13px" onclick="navigate('s-new-audit')">+ Nouveau</button>
-    <button onclick="navigate('s-settings')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px;line-height:1" title="Paramètres">⚙</button>
+    <h1>Mes opérations</h1>
+    <button class="btn btn-primary" style="width:auto;padding:8px 14px;font-size:13px" onclick="navigate('s-new-op')">+ Opération</button>
+    <button class="icon-btn" onclick="navigate('s-settings')" title="Paramètres">⚙</button>
   </div>
   <div class="content">
     <div id="install-banner" class="card" style="display:none;background:#fff4e0;border-color:#ffd699;padding:14px;position:relative">
       <button onclick="dismissInstall()" style="position:absolute;top:8px;right:8px;background:none;border:none;font-size:18px;color:#b85c00;cursor:pointer;padding:4px 8px">×</button>
-      <div style="display:flex;align-items:start;gap:10px">
-        <div style="flex:1">
-          <div style="font-weight:700;font-size:13px;color:#b85c00;margin-bottom:4px">Installer l'application</div>
-          <div style="font-size:12px;color:#7a4a00;line-height:1.5">Pour une meilleure expérience (plein écran, bouton retour fonctionnel), installez l'app : <strong>Menu Chrome (⋮) → "Installer l'application"</strong> ou <strong>"Ajouter à l'écran d'accueil"</strong></div>
-        </div>
-      </div>
+      <div style="font-weight:700;font-size:13px;color:#b85c00;margin-bottom:4px">Installer l'application</div>
+      <div style="font-size:12px;color:#7a4a00;line-height:1.5">Pour une meilleure expérience : <strong>Menu Chrome (⋮) → « Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong></div>
     </div>
     <div class="card" style="display:flex;align-items:center;gap:10px;padding:12px 16px">
       <div style="flex:1;min-width:0">
         <div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px">Dossier de travail</div>
         <div id="folder-name" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)"></div>
       </div>
-      <button onclick="setupFolder()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;color:var(--muted);font-family:'Lato',sans-serif;white-space:nowrap">Changer</button>
+      <button onclick="setupFolder(true)" class="btn-small">Changer</button>
     </div>
-    <div id="audit-list-empty" class="card" style="text-align:center;color:var(--muted);padding:36px 16px;display:none">
-      <p style="font-weight:700;margin-bottom:4px;color:var(--text)">Aucun audit enregistré</p>
-      <p style="font-size:13px">Créez votre premier audit de chantier</p>
+    <div id="op-list-empty" class="card" style="text-align:center;color:var(--muted);padding:36px 16px;display:none">
+      <p style="font-weight:700;margin-bottom:4px;color:var(--text)">Aucune opération</p>
+      <p style="font-size:13px">Créez votre première opération (un chantier suivi sur plusieurs visites)</p>
     </div>
-    <div id="audit-list"></div>
+    <div id="op-list"></div>
   </div>
 </div>
 
-<!-- SCREEN: New Audit -->
-<div class="screen" id="s-new-audit">
+<!-- Nouvelle opération -->
+<div class="screen" id="s-new-op">
   <div class="header">
-    <button class="back-btn" onclick="navigate('s-home')">←</button>
-    <h1>Nouvel audit</h1>
+    <button class="back-btn" onclick="goUp()">←</button>
+    <h1>Nouvelle opération</h1>
   </div>
   <div class="content">
     <div class="card">
-      <div style="margin-bottom:14px"><label>Nom du chantier *</label><input type="text" id="f-chantier" placeholder="Ex : Résidence Les Acacias" maxlength="100"></div>
-      <div style="margin-bottom:14px"><label>Adresse</label><input type="text" id="f-adresse" placeholder="Rue, ville..." maxlength="200"></div>
+      <div style="margin-bottom:14px"><label>Nom du chantier *</label><input type="text" id="op-nom" placeholder="Ex : Gare de Provins – mise en accessibilité" maxlength="100"></div>
+      <div><label>Adresse</label><input type="text" id="op-adresse" placeholder="Rue, ville..." maxlength="200"></div>
+    </div>
+    <div class="card hint">La checklist de base est copiée dans l'opération : vous pourrez ensuite l'adapter à ce chantier (ajouter, renommer ou masquer des points) et définir ses marchés.</div>
+    <button class="btn btn-primary" onclick="createOperation()">Créer l'opération</button>
+  </div>
+</div>
+
+<!-- Opération : liste des visites -->
+<div class="screen" id="s-op">
+  <div class="header">
+    <button class="back-btn" onclick="goUp()">←</button>
+    <h1 id="op-title">Opération</h1>
+  </div>
+  <div class="content">
+    <div class="card" style="padding:12px 16px">
+      <div id="op-adresse-display" class="hint"></div>
+      <div id="op-marches-display" style="margin-top:6px"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="navigate('s-op-settings')">Marchés et checklist</button>
+    <div id="visit-list-empty" class="card" style="text-align:center;color:var(--muted);padding:28px 16px;display:none">
+      <p style="font-weight:700;margin-bottom:4px;color:var(--text)">Aucune visite</p>
+      <p style="font-size:13px">Pensez à définir les marchés avant la première visite si le chantier en compte plusieurs.</p>
+    </div>
+    <div id="visit-list"></div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary" onclick="newVisit()">+ Nouvelle visite</button>
+  </div>
+</div>
+
+<!-- Réglages de l'opération : marchés -->
+<div class="screen" id="s-op-settings">
+  <div class="header">
+    <button class="back-btn" onclick="goUp()">←</button>
+    <h1>Marchés et checklist</h1>
+  </div>
+  <div class="content">
+    <div class="card">
+      <div class="card-title">Opération</div>
+      <div style="margin-bottom:10px"><label>Nom du chantier</label><input type="text" id="ops-nom" maxlength="100" onchange="updateOpField('nom', this.value)"></div>
+      <div><label>Adresse</label><input type="text" id="ops-adresse" maxlength="200" onchange="updateOpField('adresse', this.value)"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Marchés</div>
+      <div class="hint" style="margin-bottom:8px">Chaque remarque peut être attribuée à un marché : elle s'affiche alors dans sa couleur, dans l'application et dans les exports. Par défaut, une remarque concerne <strong>Tous</strong> (en noir). Avec un seul marché, inutile d'en créer.</div>
+      <div id="ops-marches"></div>
+      <div class="row" style="margin-top:12px">
+        <input type="color" id="ops-marche-color" value="#1565c0" style="width:38px;height:38px;padding:2px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fff;flex-shrink:0">
+        <input type="text" id="ops-marche-input" placeholder="Ex : Lot 02 – Gros œuvre (Entreprise X)" maxlength="80" style="flex:1" onkeydown="if(event.key==='Enter') addMarche()">
+        <button onclick="addMarche()" class="btn-small" style="padding:9px 14px">Ajouter</button>
+      </div>
+    </div>
+    <button class="btn btn-secondary" onclick="navigate('s-checklist')">Modifier la checklist de l'opération</button>
+  </div>
+</div>
+
+<!-- Checklist de l'opération -->
+<div class="screen" id="s-checklist">
+  <div class="header">
+    <button class="back-btn" onclick="goUp()">←</button>
+    <h1>Checklist de l'opération</h1>
+  </div>
+  <div class="content">
+    <div class="card hint">Les modifications valent pour toutes les visites de cette opération. Un point masqué n'est plus proposé dans les nouvelles visites, mais reste visible là où il a déjà été renseigné.</div>
+    <div id="ck-list"></div>
+    <div class="card">
+      <div class="card-title">Ajouter une catégorie</div>
+      <div class="row">
+        <input type="color" id="ck-cat-color" value="#455a64" style="width:38px;height:38px;padding:2px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fff;flex-shrink:0">
+        <input type="text" id="ck-cat-input" placeholder="Ex : Gestion du risque inondation" maxlength="80" style="flex:1" onkeydown="if(event.key==='Enter') addCategory()">
+        <button onclick="addCategory()" class="btn-small" style="padding:9px 14px">Ajouter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Nouvelle visite -->
+<div class="screen" id="s-new-visit">
+  <div class="header">
+    <button class="back-btn" onclick="goUp()">←</button>
+    <h1 id="nv-title">Nouvelle visite</h1>
+  </div>
+  <div class="content">
+    <div class="card" id="carry-card" style="display:none">
+      <label style="display:flex;align-items:flex-start;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);cursor:pointer;margin:0">
+        <input type="checkbox" id="nv-carry" checked style="width:20px;height:20px;margin-top:1px;flex-shrink:0">
+        <span id="nv-carry-label"></span>
+      </label>
+      <div class="hint" style="margin-top:6px;margin-left:30px">Les remarques <strong>Non conforme</strong>, <strong>À améliorer</strong> et <strong>urgentes</strong> sont reprises avec leur marché et leur date de constat. Passez-les en <strong>Conforme</strong> quand elles sont levées.</div>
+    </div>
+    <div class="card">
+      <div id="nv-numero-row" style="margin-bottom:14px;display:none"><label>N° de visite</label><input type="number" id="nv-numero" min="1" max="999"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-        <div><label>Date *</label><input type="date" id="f-date"></div>
-        <div><label>Auditeur *</label><input type="text" id="f-auditeur" placeholder="Votre nom" maxlength="80"></div>
+        <div><label>Date *</label><input type="date" id="nv-date"></div>
+        <div><label>Auditeur *</label><input type="text" id="nv-auditeur" placeholder="Votre nom" maxlength="80"></div>
       </div>
       <div style="margin-bottom:14px"><label>Météo</label>
-        <select id="f-meteo">
+        <select id="nv-meteo">
           <option value="">-- Sélectionner --</option>
           <option>Beau temps</option><option>Nuageux</option><option>Pluie</option><option>Vent fort</option>
         </select>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-        <div>
-          <label>Température <span class="optional-tag">optionnel</span></label>
-          <input type="number" id="f-temp" placeholder="Ex : 28" min="-20" max="50">
-        </div>
-        <div>
-          <label>Humidité <span class="optional-tag">optionnel</span></label>
-          <input type="number" id="f-hygro" placeholder="Ex : 35" min="0" max="100">
-        </div>
+        <div><label>Température <span class="optional-tag">optionnel</span></label><input type="number" id="nv-temp" placeholder="Ex : 28" min="-20" max="50"></div>
+        <div><label>Humidité <span class="optional-tag">optionnel</span></label><input type="number" id="nv-hygro" placeholder="Ex : 35" min="0" max="100"></div>
       </div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5">Une température élevée et une faible humidité favorisent les émissions de poussières.</div>
-      <div><label>Travaux en cours</label>
-        <div id="travaux-chips" style="margin-top:6px">
-          <span class="travaux-chip" onclick="toggleTravaux(this,'Maçonnerie et ferraillage')">Maçonnerie et ferraillage</span>
-          <span class="travaux-chip" onclick="toggleTravaux(this,'Terrassement des quais')">Terrassement des quais</span>
-          <span class="travaux-chip" onclick="toggleTravaux(this,'Gros œuvre')">Gros œuvre</span>
-          <span class="travaux-chip" onclick="toggleTravaux(this,'Second œuvre')">Second œuvre</span>
-          <span class="travaux-chip" onclick="toggleTravaux(this,'VRD')">VRD</span>
-          <span class="travaux-chip" onclick="toggleTravaux(this,'Démolition')">Démolition</span>
-          <span class="travaux-chip" onclick="toggleTravaux(this,'Espaces verts')">Espaces verts</span>
-        </div>
-      </div>
+      <div class="hint" style="margin-bottom:14px">Une température élevée et une faible humidité favorisent les émissions de poussières.</div>
+      <div><label>Travaux en cours</label><div id="travaux-chips" style="margin-top:6px"></div></div>
     </div>
-    <button class="btn btn-primary" onclick="createAudit()">Démarrer l'audit</button>
+    <button class="btn btn-primary" id="nv-submit" onclick="submitVisit()">Démarrer la visite</button>
   </div>
 </div>
 
-<!-- SCREEN: Categories -->
+<!-- Visite : catégories -->
 <div class="screen" id="s-cats">
   <div class="header">
-    <button class="back-btn" onclick="navigate('s-home')">←</button>
-    <h1 id="cat-screen-title">Audit</h1>
+    <button class="back-btn" onclick="goUp()">←</button>
+    <h1 id="cat-screen-title">Visite</h1>
   </div>
   <div class="content">
+    <div class="card" style="display:flex;align-items:center;gap:10px;padding:12px 16px">
+      <div id="visit-info" style="flex:1;min-width:0;font-size:13px;color:var(--muted)"></div>
+      <button class="btn-small" onclick="editVisit()">Modifier</button>
+    </div>
     <div id="travaux-display" class="card" style="padding:12px 16px;display:none">
       <div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Travaux en cours</div>
       <div id="travaux-display-chips"></div>
@@ -234,44 +312,46 @@ input[type=file]{display:none}
   </div>
 </div>
 
-<!-- SCREEN: Items -->
+<!-- Visite : points d'une catégorie -->
 <div class="screen" id="s-items">
   <div class="header">
-    <button class="back-btn" onclick="navigate('s-cats')">←</button>
+    <button class="back-btn" onclick="goUp()">←</button>
     <h1 id="items-title">Catégorie</h1>
   </div>
   <div class="content" id="items-list"></div>
-  <div style="padding:16px;padding-top:0">
-    <button class="btn btn-secondary" onclick="navigate('s-cats')">Retour aux catégories</button>
+  <div class="footer-bar">
+    <button class="btn btn-secondary" onclick="goUp()">Retour aux catégories</button>
   </div>
 </div>
 
-<!-- SCREEN: Summary -->
+<!-- Visite : récapitulatif -->
 <div class="screen" id="s-summary">
   <div class="header">
-    <button class="back-btn" onclick="navigate('s-cats')">←</button>
+    <button class="back-btn" onclick="goUp()">←</button>
     <h1>Récapitulatif</h1>
   </div>
   <div class="content" id="summary-content"></div>
-  <div style="padding:16px;padding-top:0;display:flex;flex-direction:column;gap:8px">
-    <button class="btn btn-primary" onclick="exportReport()">Exporter en HTML (avec photos)</button>
-    <button class="btn btn-secondary" onclick="exportWord()">Exporter en Word (.docx)</button>
+  <div class="footer-bar">
+    <button class="btn btn-primary" onclick="exportWord()">Exporter en Word (.docx)</button>
+    <button class="btn btn-secondary" onclick="exportReport()">Exporter en HTML (avec photos)</button>
+    <button class="btn btn-secondary" onclick="exportActions()">Exporter les actions demandées (.txt)</button>
+    <button class="btn btn-danger" style="margin-top:12px" onclick="deleteVisit()">Supprimer cette visite</button>
   </div>
 </div>
 
-<!-- Photo viewer -->
+<!-- Visionneuse photo -->
 <div id="photo-viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.93);z-index:200;flex-direction:column;align-items:center;justify-content:center">
   <button onclick="closeViewer()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer">✕</button>
   <img id="viewer-img" style="max-width:95vw;max-height:80vh;object-fit:contain;border-radius:8px" alt="">
   <button id="viewer-del" style="margin-top:16px;background:#c62828;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700">Supprimer cette photo</button>
 </div>
 
-<!-- Photo menu -->
+<!-- Menu photo -->
 <div id="photo-menu" style="display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,0.4)" onclick="closePhotoMenu()">
   <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:16px 16px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px" onclick="event.stopPropagation()">
     <div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:700">Ajouter une photo</div>
     <button class="btn btn-primary" onclick="closePhotoMenu();document.getElementById('fi-cam').click()">Prendre une photo</button>
-    <button class="btn btn-secondary" onclick="closePhotoMenu();document.getElementById('fi-gal').click()">Choisir depuis la galerie</button>
+    <button class="btn btn-secondary" onclick="closePhotoMenu();document.getElementById('fi-gal').click()">Choisir depuis la galerie / le disque</button>
     <button class="btn btn-secondary" style="color:var(--muted)" onclick="closePhotoMenu()">Annuler</button>
   </div>
 </div>
@@ -282,34 +362,42 @@ input[type=file]{display:none}
 <script>
 'use strict';
 
-// ── Constantes ───────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════
+//  DONNÉES
+//  Dossier de travail/
+//    OP_<nom>_<id>/operation.json  ← une opération : marchés, checklist, visites
+//    OP_<nom>_<id>/photo_….jpg     ← ses photos
+//    audits.json, migration.json   ← ancien format (v1), conservé tel quel après migration
+//
+//  operation = { id, nom, adresse, marches:[{id,name,color,archived}], checklist:[cat], visits:[visit] }
+//  cat       = { id, label, abbr, color, items:[{ id, t, sub, actif }] }
+//  visit     = { id, numero, date, auditeur, meteo, temp, hygro, travaux, items:{ [catId_itemId]: {remarks} }, photos:{ [clé]: [chemin] } }
+//  remarque  = { id, constat, action, created, status, urgent, marche }
+//    id      : identique d'une visite à l'autre quand la remarque est reprise (suivi, levée)
+//    created : date du premier constat (null = date de la visite)
+//    marche  : id du marché (null = « Tous »)
+// ════════════════════════════════════════════════════════════════
+
 const STATUSES = [
-  {v:'NN', l:'Non concerné'},
-  {v:'NV', l:'Non vérifié'},
-  {v:'NC', l:'Non conforme'},
-  {v:'AM', l:'À améliorer'},
-  {v:'C',  l:'Conforme'}
+  {v:'NN', l:'Non concerné'}, {v:'NV', l:'Non vérifié'}, {v:'NC', l:'Non conforme'},
+  {v:'AM', l:'À améliorer'}, {v:'C',  l:'Conforme'}
 ];
+const STATUS_LABEL = {C:'Conforme', NC:'Non conforme', AM:'À améliorer', NV:'Non vérifié', NN:'Non concerné'};
+const STATUS_PRIO  = ['NC', 'AM', 'NV', 'C', 'NN'];   // statut d'un point = le plus défavorable de ses remarques
+const OPEN_STATUSES = ['NC', 'AM'];                    // remarques reprises à la visite suivante (+ urgentes)
+const TOUS = { id: null, name: 'Tous', color: '#000000' };
+const TRAVAUX = ['Maçonnerie et ferraillage','Terrassement des quais','Gros œuvre','Second œuvre','VRD','Démolition','Espaces verts'];
 
-const CAT_COLORS = {
-  installation: '#78909c',
-  affichages:   '#1565c0',
-  dechets:      '#4e342e',
-  pollution:    '#c62828',
-  eau:          '#0277bd',
-  nuisances:    '#e65100',
-  biodiv:       '#558b2f',
-};
-
-const CATS = [
-  {id:'installation', label:'Installation de chantier', abbr:'IC', items:[
+// Checklist de base, copiée dans chaque nouvelle opération
+const BASE_CATS = [
+  {id:'installation', label:'Installation de chantier', abbr:'IC', color:'#78909c', items:[
     {t:'Respect des emprises (balisage)'},{t:'Implantation Base-vie'},{t:'Zone de stockage'},{t:'Autre'}
   ]},
-  {id:'affichages', label:'Affichages', abbr:'AF', items:[
+  {id:'affichages', label:'Affichages', abbr:'AF', color:'#1565c0', items:[
     {t:"Livret d'accueil"},{t:'Sensibilisations'},{t:'Procédure en cas de déversement'},
     {t:"Affichage divers sur l'environnement"},{t:'Informations riverains / usagers'}
   ]},
-  {id:'dechets', label:'Déchets', abbr:'DC', items:[
+  {id:'dechets', label:'Déchets', abbr:'DC', color:'#4e342e', items:[
     {t:'Zone de tri des déchets (propreté générale)'},
     {t:'Flux – Plastique',       sub:'Contenant adapté, signalétique, accès, surcharge, respect tri'},
     {t:'Flux – Carton',          sub:'Contenant adapté, signalétique, accès, surcharge, respect tri'},
@@ -325,7 +413,7 @@ const CATS = [
     {t:'Zone de stockage des terres', sub:'Si pollution : bâchage, etc.'},
     {t:'Déchets végétaux'}
   ]},
-  {id:'pollution', label:'Pollution eau / air / sol', abbr:'PO', items:[
+  {id:'pollution', label:'Pollution eau / air / sol', abbr:'PO', color:'#c62828', items:[
     {t:'Stockage des produits dangereux', sub:'Bac de rétention, container spécifique'},
     {t:'Fiche de compatibilité des produits dangereux'},
     {t:'Aire de ravitaillement ou entretien'},
@@ -333,13 +421,13 @@ const CATS = [
     {t:'Kit anti-pollution',     sub:'Disponibilité, état, nombre'},
     {t:"Équipement de collecte d'eau toupie béton", sub:'Utilisation, état'}
   ]},
-  {id:'eau', label:"Gestion de l'eau", abbr:'EAU', items:[
+  {id:'eau', label:"Gestion de l'eau", abbr:'EAU', color:'#0277bd', items:[
     {t:'Points de rejet eaux usées'},{t:'Point de rejet des eaux pluviales'},
     {t:'Équipements pour la gestion des eaux pluviales', sub:'Géotextile, filtre avaloir'},
     {t:'Point de rejet des eaux de chantier'},
     {t:"Équipement pour la gestion des eaux de chantier / eau exhaure", sub:'Pompage, filtre'}
   ]},
-  {id:'nuisances', label:'Nuisances', abbr:'NU', items:[
+  {id:'nuisances', label:'Nuisances', abbr:'NU', color:'#e65100', items:[
     {t:'Propreté générale du chantier'},
     {t:'Engins',                 sub:'Moteurs en marche, cri du lynx, etc.'},
     {t:'Gestion des émissions sonores', sub:'Sonomètre, capteurs, dispositifs de protection'},
@@ -347,912 +435,1176 @@ const CATS = [
     {t:'Gestion des émissions de poussières', sub:'Capteurs, arrosage, dispositif aspirant, balayeuse'},
     {t:'Autre'}
   ]},
-  {id:'biodiv', label:'Biodiversité', abbr:'BIO', items:[
+  {id:'biodiv', label:'Biodiversité', abbr:'BIO', color:'#558b2f', items:[
     {t:'Espèces exotiques envahissantes', sub:'Présence, périmètre, espèces'},
     {t:'Espèces protégées',      sub:'Présence, périmètre, espèces'},
     {t:'Éclairage'},{t:'Protection des arbres conservés'}
   ]}
 ];
+// Les points de base ont pour id leur position ('0', '1'…) : compatible avec les visites de la v1
+function baseChecklist() {
+  return BASE_CATS.map(c => ({ id: c.id, label: c.label, abbr: c.abbr, color: c.color,
+    items: c.items.map((it, i) => ({ id: String(i), t: it.t, sub: it.sub || '', actif: true })) }));
+}
 
-// ── État global ───────────────────────────────────────────
-let dirHandle = null, audits = [], currentAudit = null, currentCatId = null, currentPhotoKey = null;
+// Logo AREP – Management de projet AMO (PNG transparent, 118 × 93 px)
+const LOGO_B64 = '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';
+const LOGO_RATIO = 118 / 93;
+
+// ── État ─────────────────────────────────────────────────
+let dirHandle = null, ops = [], curOp = null, curVisit = null, currentCatId = null, currentPhotoKey = null;
 let selectedTravaux = [];
 let currentScreen = 's-setup';
 
-// ── Utilitaires ───────────────────────────────────────────
-// Échappe les caractères HTML pour éviter les injections XSS dans les templates
+// ── Utilitaires ──────────────────────────────────────────
 function esc(str) {
   if (str == null) return '';
-  return String(str)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;')
-    .replace(/'/g,'&#39;');
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
-// Valide qu'une couleur est un hex valide (évite l'injection CSS)
-function safeColor(c, fallback='#006878') {
-  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : fallback;
-}
-
-// ── Entreprises ──────────────────────────────────────────
-function loadEntreprises() {
-  try { return JSON.parse(localStorage.getItem('entreprises') || '[]'); } catch { return []; }
-}
-function saveEntreprises(list) { localStorage.setItem('entreprises', JSON.stringify(list)); }
-
-function renderEntreprisesSettings() {
-  const list = loadEntreprises();
-  const container = document.getElementById('settings-entreprises');
-  if (!list.length) {
-    container.innerHTML = '<div style="font-size:13px;color:var(--muted);padding:8px 0">Aucune entreprise enregistrée</div>';
-    return;
-  }
-  // Construction DOM sans innerHTML pour éviter XSS
-  container.innerHTML = '';
-  list.forEach((e, i) => {
-    const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)';
-    const swatch = document.createElement('div');
-    swatch.style.cssText = `width:22px;height:22px;border-radius:4px;background:${safeColor(e.color)};flex-shrink:0;border:1px solid rgba(0,0,0,.1)`;
-    const name = document.createElement('span');
-    name.style.cssText = 'flex:1;font-size:14px;color:var(--text);font-weight:700';
-    name.textContent = e.name;
-    const btn = document.createElement('button');
-    btn.style.cssText = 'background:none;border:1px solid #ffcdd2;color:#b71c1c;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:Lato,sans-serif;font-weight:700';
-    btn.textContent = 'Supprimer';
-    btn.onclick = () => removeEntreprise(i);
-    row.append(swatch, name, btn);
-    container.appendChild(row);
-  });
-}
-
-function addEntreprise() {
-  const inp   = document.getElementById('settings-entreprise-input');
-  const color = document.getElementById('settings-entreprise-color').value;
-  const val   = inp.value.trim().slice(0, 80); // limite longueur
-  if (!val) return;
-  const list = loadEntreprises();
-  if (list.find(e => e.name === val)) { toast('Entreprise déjà présente'); return; }
-  list.push({ name: val, color: safeColor(color) });
-  saveEntreprises(list);
-  inp.value = '';
-  renderEntreprisesSettings();
-  toast('Entreprise ajoutée');
-}
-
-function removeEntreprise(i) {
-  const list = loadEntreprises();
-  list.splice(i, 1);
-  saveEntreprises(list);
-  renderEntreprisesSettings();
-  toast('Entreprise supprimée');
-}
-
-// ── Navigation ───────────────────────────────────────────
-const navStack = [];
-const BACK_MAP = {
-  's-new-audit': 's-home',
-  's-cats':      's-home',
-  's-items':     's-cats',
-  's-summary':   's-cats',
-  's-settings':  's-home'
-};
-
-let isNavigating = false;
-
-function navigate(id) {
-  navStack.push(currentScreen);
-  history.pushState({ n: navStack.length }, '', null);
-  showScreen(id);
-}
-
-window.addEventListener('popstate', () => {
-  if (isNavigating) return;
-  isNavigating = true;
-  history.pushState({ n: navStack.length }, '', null);
-  goBack();
-  setTimeout(() => { isNavigating = false; }, 300);
-});
-
-function goBack() {
-  if (quitOverlay) { dismissQuit(); return; }
-  if (currentScreen === 's-home') { showConfirmQuit(); return; }
-  const prev = navStack.length > 0 ? navStack.pop() : (BACK_MAP[currentScreen] || 's-home');
-  showScreen(prev);
-}
-
-let quitOverlay = null;
-function showConfirmQuit() {
-  if (quitOverlay) return;
-  quitOverlay = document.createElement('div');
-  quitOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:400;display:flex;align-items:flex-end';
-  quitOverlay.innerHTML = `<div style="width:100%;background:#fff;border-radius:16px 16px 0 0;padding:20px;font-family:Lato,sans-serif">
-    <div style="font-weight:700;font-size:16px;margin-bottom:8px;color:#1a2a2e">Quitter l'application ?</div>
-    <div style="font-size:13px;color:#6b8a90;margin-bottom:20px">Vos données sont sauvegardées. Utilisez le bouton retour du téléphone pour fermer l'application.</div>
-    <button onclick="dismissQuit()" style="background:#006878;color:#fff;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;font-family:Lato,sans-serif;cursor:pointer;width:100%">Rester dans l'application</button>
-  </div>`;
-  document.body.appendChild(quitOverlay);
-}
-function dismissQuit() { if (quitOverlay) { quitOverlay.remove(); quitOverlay = null; } }
-
-// ── FS helpers ───────────────────────────────────────────
-async function setupFolder() {
-  try {
-    dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-    localStorage.setItem('folderName', dirHandle.name);
-    await loadAudits();
-    document.getElementById('folder-name').textContent = dirHandle.name;
-    navigate('s-home');
-  } catch(e) { if (e.name !== 'AbortError') toast('Erreur : ' + e.message); }
-}
-
-async function setupFolderFromSettings() {
-  try {
-    dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-    localStorage.setItem('folderName', dirHandle.name);
-    await loadAudits();
-    document.getElementById('folder-name').textContent = dirHandle.name;
-    document.getElementById('settings-folder-name').textContent = dirHandle.name;
-    toast('Dossier mis à jour.');
-  } catch(e) { if (e.name !== 'AbortError') toast('Erreur : ' + e.message); }
-}
-
-async function writeJSON(n, d) {
-  const fh = await dirHandle.getFileHandle(n, { create: true });
-  const w  = await fh.createWritable();
-  await w.write(JSON.stringify(d, null, 2));
-  await w.close();
-}
-async function readJSON(n) {
-  try { const fh = await dirHandle.getFileHandle(n); const f = await fh.getFile(); return JSON.parse(await f.text()); }
-  catch { return null; }
-}
-async function writeFile(n, b) {
-  const fh = await dirHandle.getFileHandle(n, { create: true });
-  const w  = await fh.createWritable();
-  await w.write(b);
-  await w.close();
-}
-async function readAsDataURL(n) {
-  try {
-    const fh = await dirHandle.getFileHandle(n);
-    const f  = await fh.getFile();
-    return new Promise(r => { const rd = new FileReader(); rd.onload = e => r(e.target.result); rd.readAsDataURL(f); });
-  } catch { return null; }
-}
-async function loadAudits() { const d = await readJSON('audits.json'); audits = d || []; }
-// File de sauvegarde pour éviter les écritures concurrentes
-let _saveQueue = Promise.resolve();
-async function saveAudits() {
-  _saveQueue = _saveQueue.then(() => writeJSON('audits.json', audits));
-  return _saveQueue;
-}
-
-// ── Screen ───────────────────────────────────────────────
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
-  currentScreen = id;
-  if (id === 's-home')     { renderHome(); checkInstallStatus(); }
-  if (id === 's-cats')       renderCats();
-  if (id === 's-summary')    renderSummary();
-  if (id === 's-settings') {
-    document.getElementById('settings-folder-name').textContent =
-      dirHandle ? dirHandle.name : (localStorage.getItem('folderName') || 'Non configuré');
-    renderEntreprisesSettings();
-  }
-}
-
+function safeColor(c, fallback='#046A88') { return /^#[0-9a-fA-F]{6}$/.test(c) ? c : fallback; }
+function fmtDate(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || ''); }
+function today() { return new Date().toISOString().split('T')[0]; }
+function uid(prefix='') { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function slug(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'operation'; }
+function abbrOf(label) { return (label || '?').normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-zA-Z0-9]+/).filter(w => w.length > 2).map(w => w[0]).join('').slice(0, 3).toUpperCase() || label.slice(0, 2).toUpperCase(); }
+function el(tag, css, text) { const e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
 let _toastTimer = null;
 function toast(msg, dur = 2500) {
   const t = document.getElementById('toast');
-  t.textContent = msg; // textContent : pas de risque XSS
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   if (_toastTimer) clearTimeout(_toastTimer);
   _toastTimer = setTimeout(() => { t.classList.remove('show'); _toastTimer = null; }, dur);
 }
 
-// ── Travaux ──────────────────────────────────────────────
-function toggleTravaux(el, val) {
-  el.classList.toggle('active');
-  if (selectedTravaux.includes(val)) selectedTravaux = selectedTravaux.filter(v => v !== val);
-  else selectedTravaux.push(val);
+// ── Fichiers ─────────────────────────────────────────────
+async function getDir(path, create) {
+  let d = dirHandle;
+  for (const part of (path || '').split('/').filter(Boolean)) d = await d.getDirectoryHandle(part, { create });
+  return d;
+}
+async function fileHandleAt(path, create) {
+  const parts = path.split('/'); const name = parts.pop();
+  return (await getDir(parts.join('/'), create)).getFileHandle(name, { create });
+}
+async function writeFileAt(path, data) {
+  const fh = await fileHandleAt(path, true);
+  const w = await fh.createWritable(); await w.write(data); await w.close();
+}
+async function readTextAt(path) { try { return await (await (await fileHandleAt(path, false)).getFile()).text(); } catch { return null; } }
+async function readFileAt(path) { return (await fileHandleAt(path, false)).getFile(); }
+async function readDataURL(path) {
+  try { const f = await readFileAt(path); return await new Promise(r => { const rd = new FileReader(); rd.onload = e => r(e.target.result); rd.readAsDataURL(f); }); }
+  catch { return null; }
+}
+async function removeAt(path) { const parts = path.split('/'); const name = parts.pop(); await (await getDir(parts.join('/'), false)).removeEntry(name); }
+
+// ── Sauvegarde ───────────────────────────────────────────
+let _saveQueue = Promise.resolve();
+function saveOp(op = curOp) {
+  if (!op) return _saveQueue;
+  const data = JSON.stringify({ ...op, folder: undefined }, null, 2);
+  _saveQueue = _saveQueue.then(() => writeFileAt(op.folder + '/operation.json', data))
+    .catch(e => toast('Erreur de sauvegarde : ' + e.message, 5000));
+  return _saveQueue;
+}
+let _textTimer = null;
+function scheduleSave() { if (_textTimer) clearTimeout(_textTimer); _textTimer = setTimeout(() => { _textTimer = null; saveOp(); }, 600); }
+function flushSave() { if (!_textTimer) return _saveQueue; clearTimeout(_textTimer); _textTimer = null; return saveOp(); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
+
+// ── Chargement et migration ──────────────────────────────
+async function setupFolder(fromApp) {
+  try {
+    await flushSave();
+    dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+    localStorage.setItem('folderName', dirHandle.name);
+    await loadOperations();
+    if (fromApp) { toast('Dossier : ' + dirHandle.name); showScreen('s-home'); }
+    else navigate('s-home');
+  } catch (e) { if (e.name !== 'AbortError') toast('Erreur : ' + e.message, 5000); }
+}
+async function loadOperations() {
+  ops = [];
+  for await (const [name, h] of dirHandle.entries()) {
+    if (h.kind !== 'directory') continue;
+    const t = await readTextAt(name + '/operation.json');
+    if (!t) continue;
+    try { const op = JSON.parse(t); op.folder = name; normalizeOp(op); ops.push(op); } catch {}
+  }
+  if (!(await readTextAt('migration.json'))) {
+    const old = await readTextAt('audits.json');
+    if (old) {
+      try {
+        const n = await migrateLegacy(JSON.parse(old));
+        toast(`${n} ancienne(s) visite(s) rangée(s) par opération`, 5000);
+      } catch (e) { console.error(e); toast('Migration impossible : ' + e.message, 6000); }
+    }
+  }
+  sortOps();
+}
+function normalizeOp(op) {
+  op.marches = op.marches || []; op.visits = op.visits || [];
+  op.checklist = op.checklist && op.checklist.length ? op.checklist : baseChecklist();
+  op.visits.forEach(v => { v.items = v.items || {}; v.photos = v.photos || {}; });
+}
+function lastVisit(op) {
+  return op.visits.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.numero) || 0) - (Number(b.numero) || 0)).pop() || null;
+}
+function sortOps() {
+  const key = op => { const v = lastVisit(op); return v ? v.date : (op.createdAt || ''); };
+  ops.sort((a, b) => key(b).localeCompare(key(a)));
+}
+async function createOpFolder(op) {
+  op.folder = 'OP_' + slug(op.nom) + '_' + op.id.slice(-5);
+  await getDir(op.folder, true);
+  await saveOp(op);
 }
 
-// ── Stats ────────────────────────────────────────────────
-function getStats(a) {
+// Ancien audits.json (v1.0 à v1.2) → une opération par nom de chantier. Le fichier d'origine est conservé.
+function legacyRemarks(data) {
+  if (!data) return [];
+  if (Array.isArray(data.remarks)) return data.remarks.map(r => ({ text: r.text || '', created: r.created || null, status: r.status || null, urgent: !!r.urgent, marche: r.marche || null }));
+  if (data.note || data.status) {
+    const one = Array.isArray(data.entreprises) && data.entreprises.length === 1 ? data.entreprises[0] : null;
+    return [{ text: data.note || '', created: null, status: data.status || null, urgent: false, marche: one }];
+  }
+  return [];
+}
+async function migrateLegacy(audits) {
+  if (!Array.isArray(audits) || !audits.length) { await writeFileAt('migration.json', JSON.stringify({ done: true, date: new Date().toISOString(), visits: 0 })); return 0; }
+  let globalMarches = [];
+  try { globalMarches = JSON.parse(localStorage.getItem('entreprises') || '[]').map(e => typeof e === 'string' ? { name: e, color: '#046A88' } : e); } catch {}
+  const groups = new Map();
+  audits.forEach(a => { const k = (a.chantier || 'Sans nom').trim(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); });
+  for (const [nom, list] of groups) {
+    list.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const op = { id: uid('op_'), nom, adresse: (list.find(a => a.adresse) || {}).adresse || '', createdAt: list[0].createdAt || new Date().toISOString(),
+                 marches: [], checklist: baseChecklist(), visits: [] };
+    const marcheId = name => {
+      if (!name) return null;
+      let m = op.marches.find(x => x.name === name);
+      if (!m) { const g = globalMarches.find(x => x.name === name); m = { id: uid('m_'), name, color: safeColor(g && g.color, '#000000') }; op.marches.push(m); }
+      return m.id;
+    };
+    const idByTrace = new Map();   // même point + même constat + même date de constat → même remarque d'une visite à l'autre
+    list.forEach((a, n) => {
+      const v = { id: a.id || uid('v_'), numero: n + 1, date: a.date, auditeur: a.auditeur || '', meteo: a.meteo || '', temp: a.temp ?? null, hygro: a.hygro ?? null,
+                  travaux: a.travaux || [], createdAt: a.createdAt || null, items: {}, photos: a.photos || {} };
+      Object.entries(a.items || {}).forEach(([key, data]) => {
+        const rems = legacyRemarks(data).map(r => {
+          const created = r.created && r.created !== a.date ? r.created : null;
+          const trace = key + '|' + r.text.trim() + '|' + (created || a.date);
+          const id = idByTrace.get(trace) || uid('r_');
+          idByTrace.set(trace, id);
+          return { id, constat: r.text, action: '', created, status: r.status, urgent: r.urgent, marche: marcheId(r.marche) };
+        });
+        const item = { remarks: rems };
+        if (Array.isArray(data.entreprises) && data.entreprises.length > 1) item.entreprises = data.entreprises;
+        if (rems.length || item.entreprises) v.items[key] = item;
+      });
+      op.visits.push(v);
+    });
+    await createOpFolder(op);
+    ops.push(op);
+  }
+  await writeFileAt('migration.json', JSON.stringify({ done: true, date: new Date().toISOString(), visits: audits.length }, null, 2));
+  return audits.length;
+}
+
+// ── Navigation (hiérarchique) ────────────────────────────
+const PARENT = { 's-settings':'s-home', 's-new-op':'s-home', 's-op':'s-home', 's-op-settings':'s-op', 's-checklist':'s-op-settings',
+                 's-new-visit':'s-op', 's-cats':'s-op', 's-items':'s-cats', 's-summary':'s-cats' };
+let isNavigating = false;
+function navigate(id) { history.pushState({}, '', null); showScreen(id); }
+function goUp() {
+  if (quitOverlay) { dismissQuit(); return; }
+  if (document.getElementById('photo-viewer').style.display === 'flex') { closeViewer(); return; }
+  if (document.getElementById('photo-menu').style.display === 'block') { closePhotoMenu(); return; }
+  if (currentScreen === 's-home' || currentScreen === 's-setup' || currentScreen === 's-compat') { showConfirmQuit(); return; }
+  if (currentScreen === 's-new-visit' && editMode) { editMode = false; showScreen('s-cats'); return; }
+  showScreen(PARENT[currentScreen] || 's-home');
+}
+window.addEventListener('popstate', () => {
+  if (isNavigating) return;
+  isNavigating = true;
+  history.pushState({}, '', null);
+  goUp();
+  setTimeout(() => { isNavigating = false; }, 300);
+});
+let quitOverlay = null;
+function showConfirmQuit() {
+  if (quitOverlay) return;
+  quitOverlay = el('div', 'position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:400;display:flex;align-items:flex-end');
+  quitOverlay.innerHTML = `<div style="width:100%;background:#fff;border-radius:16px 16px 0 0;padding:20px;font-family:Lato,sans-serif">
+    <div style="font-weight:700;font-size:16px;margin-bottom:8px;color:#1a2a2e">Quitter l'application ?</div>
+    <div style="font-size:13px;color:#6b8a90;margin-bottom:20px">Vos données sont sauvegardées. Utilisez le bouton retour du téléphone pour fermer l'application.</div>
+    <button onclick="dismissQuit()" class="btn btn-primary">Rester dans l'application</button></div>`;
+  document.body.appendChild(quitOverlay);
+}
+function dismissQuit() { if (quitOverlay) { quitOverlay.remove(); quitOverlay = null; } }
+
+function showScreen(id) {
+  flushSave();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  currentScreen = id;
+  ({ 's-home': () => { renderHome(); checkInstallStatus(); },
+     's-settings': () => { document.getElementById('settings-folder-name').textContent = dirHandle ? dirHandle.name : (localStorage.getItem('folderName') || 'Non configuré'); },
+     's-new-op': () => { document.getElementById('op-nom').value = ''; document.getElementById('op-adresse').value = ''; },
+     's-op': renderOp, 's-op-settings': renderOpSettings, 's-checklist': renderChecklist,
+     's-new-visit': renderNewVisit, 's-cats': renderCats, 's-items': renderItems, 's-summary': renderSummary }[id] || (() => {}))();
+}
+
+// ── Marchés ──────────────────────────────────────────────
+function marcheOf(id, op = curOp) {
+  if (!id) return TOUS;
+  const m = (op.marches || []).find(x => x.id === id);
+  return m ? { id: m.id, name: m.name, color: safeColor(m.color, '#000000'), archived: !!m.archived } : { id, name: 'Marché supprimé', color: '#000000', archived: true };
+}
+function renderOpSettings() {
+  document.getElementById('ops-nom').value = curOp.nom;
+  document.getElementById('ops-adresse').value = curOp.adresse || '';
+  const c = document.getElementById('ops-marches');
+  c.innerHTML = '';
+  const row0 = el('div', 'display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)');
+  row0.innerHTML = '<div style="width:22px;height:22px;border-radius:4px;background:#000;flex-shrink:0"></div><span style="flex:1;font-size:14px;font-weight:700">Tous</span><span class="hint">par défaut</span>';
+  c.appendChild(row0);
+  curOp.marches.filter(m => !m.archived).forEach(m => {
+    const row = el('div', 'display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)');
+    const sw = el('input', 'width:30px;height:26px;padding:1px;border:1px solid var(--border);border-radius:4px;flex-shrink:0;cursor:pointer;background:#fff');
+    sw.type = 'color'; sw.value = safeColor(m.color);
+    sw.onchange = () => { m.color = safeColor(sw.value); saveOp(); };
+    const name = el('input', 'flex:1;padding:6px 10px;font-size:14px;font-weight:700');
+    name.type = 'text'; name.value = m.name; name.maxLength = 80;
+    name.onchange = () => { const v = name.value.trim(); if (v) { m.name = v; saveOp(); } else name.value = m.name; };
+    const del = el('button', null, 'Retirer'); del.className = 'btn-small-danger';
+    del.onclick = () => {
+      if (!confirm(`Retirer « ${m.name} » ? Il ne sera plus proposé ; les remarques déjà attribuées gardent son nom et sa couleur.`)) return;
+      m.archived = true; saveOp(); renderOpSettings();
+    };
+    row.append(sw, name, del);
+    c.appendChild(row);
+  });
+}
+function addMarche() {
+  const inp = document.getElementById('ops-marche-input');
+  const val = inp.value.trim().slice(0, 80);
+  if (!val) return;
+  if (val.toLowerCase() === 'tous') { toast('« Tous » existe déjà par défaut'); return; }
+  const ex = curOp.marches.find(m => m.name === val);
+  if (ex && !ex.archived) { toast('Marché déjà présent'); return; }
+  if (ex) ex.archived = false;
+  else curOp.marches.push({ id: uid('m_'), name: val, color: safeColor(document.getElementById('ops-marche-color').value) });
+  saveOp(); inp.value = ''; renderOpSettings(); toast('Marché ajouté');
+}
+function updateOpField(field, val) {
+  val = val.trim();
+  if (field === 'nom' && !val) { document.getElementById('ops-nom').value = curOp.nom; return; }
+  curOp[field] = val; saveOp();
+}
+
+// ── Checklist de l'opération ─────────────────────────────
+function renderChecklist() {
+  const c = document.getElementById('ck-list');
+  c.innerHTML = '';
+  curOp.checklist.forEach(cat => {
+    const card = el('div'); card.className = 'card';
+    const head = el('div', 'display:flex;align-items:center;gap:8px;margin-bottom:8px');
+    const ic = el('div', `width:30px;height:30px;border-radius:6px;background:${safeColor(cat.color)};color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0`, cat.abbr);
+    const lab = el('input', 'flex:1;font-weight:700;padding:6px 10px');
+    lab.type = 'text'; lab.value = cat.label; lab.maxLength = 80;
+    lab.onchange = () => { const v = lab.value.trim(); if (v) { cat.label = v; saveOp(); } else lab.value = cat.label; };
+    head.append(ic, lab);
+    card.appendChild(head);
+    cat.items.forEach(it => {
+      const row = el('div'); row.className = 'ck-item' + (it.actif === false ? ' hidden' : '');
+      const inp = el('input'); inp.type = 'text'; inp.value = it.t; inp.maxLength = 200;
+      inp.onchange = () => { const v = inp.value.trim(); if (v) { it.t = v; saveOp(); } else inp.value = it.t; };
+      const tg = el('button', null, it.actif === false ? 'Afficher' : 'Masquer'); tg.className = 'btn-small';
+      tg.onclick = () => { it.actif = it.actif === false; saveOp(); renderChecklist(); };
+      row.append(inp, tg);
+      card.appendChild(row);
+    });
+    const addRow = el('div', 'display:flex;gap:8px;margin-top:10px');
+    const ni = el('input', 'flex:1;padding:6px 10px;font-size:13px'); ni.type = 'text'; ni.placeholder = 'Nouveau point de contrôle'; ni.maxLength = 200;
+    const nb = el('button', null, 'Ajouter'); nb.className = 'btn-small';
+    const add = () => { const v = ni.value.trim(); if (!v) return; cat.items.push({ id: uid('i_'), t: v, sub: '', actif: true }); saveOp(); renderChecklist(); };
+    nb.onclick = add; ni.onkeydown = e => { if (e.key === 'Enter') add(); };
+    addRow.append(ni, nb);
+    card.appendChild(addRow);
+    c.appendChild(card);
+  });
+}
+function addCategory() {
+  const inp = document.getElementById('ck-cat-input');
+  const v = inp.value.trim();
+  if (!v) return;
+  curOp.checklist.push({ id: uid('c_'), label: v, abbr: abbrOf(v), color: safeColor(document.getElementById('ck-cat-color').value), items: [] });
+  inp.value = ''; saveOp(); renderChecklist(); toast('Catégorie ajoutée : ajoutez-y des points');
+}
+
+// ── Remarques et statuts ─────────────────────────────────
+const itemKey = (cat, it) => cat.id + '_' + it.id;
+function getRemarks(data) { return (data && Array.isArray(data.remarks)) ? data.remarks : []; }
+function hasText(r) { return !!((r.constat || '').trim() || (r.action || '').trim()); }
+function exportRemarks(data) { return getRemarks(data).filter(r => hasText(r) || r.status); }
+// Remarques imprimées dans les rapports Word / HTML : un « Non concerné » sans texte n'apporte rien
+function reportRemarks(data) { return exportRemarks(data).filter(r => hasText(r) || r.status !== 'NN'); }
+function pointStatus(data) { const st = getRemarks(data).map(r => r.status).filter(Boolean); return STATUS_PRIO.find(x => st.includes(x)) || null; }
+function isPrevious(r, v) { return !!r.created && r.created !== v.date; }
+function hasData(v, key) { return exportRemarks(v.items[key]).length > 0 || ((v.photos || {})[key] || []).length > 0; }
+// Points affichés dans une visite : points actifs + points masqués déjà renseignés dans cette visite
+function visibleItems(cat, v) { return cat.items.filter(it => it.actif !== false || hasData(v, itemKey(cat, it))); }
+function visibleCats(v) { return curOp.checklist.map(cat => ({ cat, items: visibleItems(cat, v) })).filter(x => x.items.length); }
+
+function newRemark(marche = null) { return { id: uid('r_'), constat: '', action: '', created: null, status: null, urgent: false, marche }; }
+function ensureRemarks(key) {
+  if (!curVisit.items[key]) curVisit.items[key] = { remarks: [] };
+  if (!Array.isArray(curVisit.items[key].remarks)) curVisit.items[key].remarks = [];
+  return curVisit.items[key].remarks;
+}
+function remarkAt(key, idx) { const l = ensureRemarks(key); while (l.length <= idx) l.push(newRemark()); return l[idx]; }
+function setRemarkField(key, idx, field, val) { remarkAt(key, idx)[field] = val; scheduleSave(); }
+async function setRemarkDate(key, idx, val) { remarkAt(key, idx).created = (!val || val === curVisit.date) ? null : val; await saveOp(); }
+async function setStatus(key, idx, val) { const r = remarkAt(key, idx); r.status = r.status === val ? null : val; await saveOp(); renderItems(); }
+async function setMarche(key, idx, id) { remarkAt(key, idx).marche = id; await saveOp(); renderItems(); }
+async function toggleUrgent(key, idx) { const r = remarkAt(key, idx); r.urgent = !r.urgent; await saveOp(); renderItems(); }
+async function addRemark(key) {
+  const l = ensureRemarks(key);
+  if (!l.length) l.push(newRemark());
+  l.push(newRemark(l[l.length - 1].marche));   // reprend le marché de la remarque précédente
+  await saveOp(); renderItems();
+  const t = document.getElementById('rm-' + key + '-' + (l.length - 1));
+  if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); }
+}
+async function deleteRemark(key, idx) {
+  const l = ensureRemarks(key);
+  if (idx >= l.length) return;
+  if (hasText(l[idx]) && !confirm('Supprimer cette remarque ?')) return;
+  l.splice(idx, 1); await saveOp(); renderItems();
+}
+
+function getStats(v) {
   let done = 0, total = 0, nc = 0, am = 0;
-  CATS.forEach(c => c.items.forEach((_, i) => {
+  visibleCats(v).forEach(({ cat, items }) => items.forEach(it => {
     total++;
-    const s = (a.items || {})[c.id + '_' + i];
-    if (s && s.status) done++;
-    if (s && s.status === 'NC') nc++;
-    if (s && s.status === 'AM') am++;
+    const ps = pointStatus(v.items[itemKey(cat, it)]);
+    if (ps) done++; if (ps === 'NC') nc++; if (ps === 'AM') am++;
   }));
   return { done, total, nc, am };
 }
-function getCatStats(a, catId) {
-  const cat = CATS.find(c => c.id === catId);
-  let done = 0, nc = 0, am = 0, ok = 0;
-  cat.items.forEach((_, i) => {
-    const s = (a.items || {})[catId + '_' + i];
-    if (!s || !s.status) return;
-    done++; if (s.status==='NC') nc++; if (s.status==='AM') am++; if (s.status==='C') ok++;
-  });
-  return { done, total: cat.items.length, nc, am, ok };
+function catStats(v, cat, items) {
+  let done = 0, nc = 0, am = 0;
+  items.forEach(it => { const ps = pointStatus(v.items[itemKey(cat, it)]); if (!ps) return; done++; if (ps === 'NC') nc++; if (ps === 'AM') am++; });
+  return { done, total: items.length, nc, am };
+}
+function statBadge(st) {
+  return st.nc > 0 ? `<span class="badge badge-ko">${st.nc} NC</span>`
+    : st.am > 0 ? `<span class="badge badge-warn">${st.am} AM</span>`
+    : (st.done === st.total && st.total > 0) ? `<span class="badge badge-ok">OK</span>`
+    : `<span class="badge badge-pending">${st.done}/${st.total}</span>`;
 }
 
-// ── Home ─────────────────────────────────────────────────
+// ── Accueil : opérations ─────────────────────────────────
 function renderHome() {
-  document.getElementById('folder-name').textContent =
-    dirHandle ? dirHandle.name : (localStorage.getItem('folderName') || 'Non configuré');
-  const list  = document.getElementById('audit-list');
-  const empty = document.getElementById('audit-list-empty');
-  if (!audits.length) { empty.style.display = 'block'; list.innerHTML = ''; return; }
-  empty.style.display = 'none';
-  // Construction DOM pour éviter XSS sur les données chantier
+  document.getElementById('folder-name').textContent = dirHandle ? dirHandle.name : (localStorage.getItem('folderName') || 'Non configuré');
+  const list = document.getElementById('op-list');
+  document.getElementById('op-list-empty').style.display = ops.length ? 'none' : 'block';
   list.innerHTML = '';
-  audits.slice().reverse().forEach((a, ri) => {
-    const i   = audits.length - 1 - ri;
-    const st  = getStats(a);
-    const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
-    const badgeClass = st.nc > 0 ? 'badge-ko' : st.am > 0 ? 'badge-warn' : 'badge-pending';
-    const badgeText  = st.nc > 0 ? st.nc + ' NC' : st.am > 0 ? st.am + ' AM' : st.done + '/' + st.total;
-    const card = document.createElement('div');
-    card.className = 'cat-card';
-    card.onclick = () => openAudit(i);
+  ops.forEach(op => {
+    const lv = lastVisit(op);
+    const prevOp = curOp; curOp = op;
+    const st = lv ? getStats(lv) : null;
+    curOp = prevOp;
+    const card = el('div'); card.className = 'list-card';
+    card.onclick = () => openOp(op);
     card.innerHTML = `
-      <div class="cat-icon" style="font-size:11px;background:#455a64">AUD</div>
+      <div class="cat-icon" style="background:#455a64">OP</div>
       <div class="cat-info">
-        <div class="cat-title">${esc(a.chantier)}</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:1px">${esc(a.date)} · ${esc(a.auditeur)}</div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-      </div>
-      <span class="badge ${badgeClass}">${esc(badgeText)}</span>`;
+        <div class="cat-title">${esc(op.nom)}</div>
+        <div class="cat-sub">${op.visits.length} visite(s)${lv ? ' · dernière le ' + esc(fmtDate(lv.date)) : ''}${op.marches.filter(m => !m.archived).length ? ' · ' + op.marches.filter(m => !m.archived).length + ' marché(s)' : ''}</div>
+      </div>${st ? statBadge(st) : ''}`;
     list.appendChild(card);
   });
 }
-function openAudit(idx) {
-  currentAudit = idx;
-  document.getElementById('cat-screen-title').textContent = audits[idx].chantier;
-  navigate('s-cats');
+function openOp(op) { curOp = op; navigate('s-op'); }
+async function createOperation() {
+  const nom = document.getElementById('op-nom').value.trim();
+  if (!nom) { toast('Indiquez le nom du chantier'); return; }
+  const op = { id: uid('op_'), nom, adresse: document.getElementById('op-adresse').value.trim(), createdAt: new Date().toISOString(),
+               marches: [], checklist: baseChecklist(), visits: [] };
+  try { await createOpFolder(op); } catch (e) { toast('Erreur : ' + e.message, 5000); return; }
+  ops.unshift(op); curOp = op;
+  showScreen('s-op');
+  toast('Opération créée');
 }
 
-// ── Create ───────────────────────────────────────────────
-async function createAudit() {
-  const chantier = document.getElementById('f-chantier').value.trim();
-  const date     = document.getElementById('f-date').value;
-  const auditeur = document.getElementById('f-auditeur').value.trim();
-  if (!chantier || !date || !auditeur) { toast('Remplissez les champs obligatoires (*)'); return; }
-  const temp  = document.getElementById('f-temp').value;
-  const hygro = document.getElementById('f-hygro').value;
-  const tempN  = temp  ? Math.max(-20, Math.min(50,  Number(temp)))  : null;
-  const hygroN = hygro ? Math.max(0,   Math.min(100, Number(hygro))) : null;
-  const audit = {
-    id: 'audit_' + Date.now(), chantier, date, auditeur,
-    adresse: document.getElementById('f-adresse').value.trim(),
-    meteo: document.getElementById('f-meteo').value,
-    temp: tempN, hygro: hygroN,
-    travaux: [...selectedTravaux],
-    createdAt: new Date().toISOString(),
-    items: {}, photos: {}
-  };
-  audits.push(audit);
-  await saveAudits();
-  currentAudit = audits.length - 1;
-  document.getElementById('cat-screen-title').textContent = chantier;
-  ['f-chantier','f-adresse','f-auditeur','f-temp','f-hygro'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('f-date').value  = new Date().toISOString().split('T')[0];
-  document.getElementById('f-meteo').value = '';
-  selectedTravaux = [];
-  document.querySelectorAll('.travaux-chip').forEach(c => c.classList.remove('active'));
-  navigate('s-cats');
-}
-
-// ── Cats ─────────────────────────────────────────────────
-function renderCats() {
-  const a  = audits[currentAudit];
-  const td = document.getElementById('travaux-display');
-  const tc = document.getElementById('travaux-display-chips');
-  if (a.travaux && a.travaux.length) {
-    td.style.display = 'block';
-    tc.innerHTML = a.travaux.map(t =>
-      `<span style="display:inline-block;background:var(--teal);color:#fff;border-radius:20px;padding:4px 12px;font-size:12px;margin:3px;font-weight:700">${esc(t)}</span>`
-    ).join('');
-  } else td.style.display = 'none';
-
-  document.getElementById('cat-list').innerHTML = CATS.map(cat => {
-    const st  = getCatStats(a, cat.id);
-    const pct = Math.round(st.done / st.total * 100);
-    const badge = st.nc > 0 ? `<span class="badge badge-ko">${st.nc} NC</span>`
-      : st.am > 0 ? `<span class="badge badge-warn">${st.am} AM</span>`
-      : (st.done === st.total && st.total > 0) ? `<span class="badge badge-ok">OK</span>`
-      : `<span class="badge badge-pending">${st.done}/${st.total}</span>`;
-    return `<div class="cat-card" onclick="openCat('${cat.id}')">
-      <div class="cat-icon" style="background:${CAT_COLORS[cat.id]}">${esc(cat.abbr)}</div>
+// ── Opération : visites ──────────────────────────────────
+function renderOp() {
+  document.getElementById('op-title').textContent = curOp.nom;
+  document.getElementById('op-adresse-display').textContent = curOp.adresse || 'Adresse non renseignée';
+  const ms = curOp.marches.filter(m => !m.archived);
+  document.getElementById('op-marches-display').innerHTML = ms.length
+    ? ms.map(m => `<span style="display:inline-block;font-size:12px;font-weight:700;color:${safeColor(m.color)};margin-right:10px">● ${esc(m.name)}</span>`).join('')
+    : '<span class="hint">Un seul marché (aucun marché défini)</span>';
+  const list = document.getElementById('visit-list');
+  document.getElementById('visit-list-empty').style.display = curOp.visits.length ? 'none' : 'block';
+  list.innerHTML = '';
+  curOp.visits.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.numero - a.numero).forEach(v => {
+    const st = getStats(v);
+    const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    const card = el('div'); card.className = 'list-card';
+    card.onclick = () => openVisit(v);
+    card.innerHTML = `
+      <div class="cat-icon" style="background:var(--teal)">V${esc(v.numero)}</div>
       <div class="cat-info">
-        <div class="cat-title">${esc(cat.label)}</div>
+        <div class="cat-title">Visite n°${esc(v.numero)} – ${esc(fmtDate(v.date))}</div>
+        <div class="cat-sub">${esc(v.auditeur)}</div>
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-      </div>${badge}
-    </div>`;
-  }).join('');
+      </div>${statBadge(st)}`;
+    list.appendChild(card);
+  });
 }
-function openCat(catId) {
-  currentCatId = catId;
-  document.getElementById('items-title').textContent = CATS.find(c => c.id === catId).label;
-  renderItems();
-  navigate('s-items');
+function openVisit(v) { curVisit = v; navigate('s-cats'); }
+
+// ── Nouvelle visite ──────────────────────────────────────
+function renderTravauxChips() {
+  const c = document.getElementById('travaux-chips'); c.innerHTML = '';
+  TRAVAUX.forEach(t => {
+    const s = el('span', null, t); s.className = 'travaux-chip' + (selectedTravaux.includes(t) ? ' active' : '');
+    s.onclick = () => { if (selectedTravaux.includes(t)) selectedTravaux = selectedTravaux.filter(x => x !== t); else selectedTravaux.push(t); s.classList.toggle('active'); };
+    c.appendChild(s);
+  });
+}
+// Le même formulaire sert à créer une visite et à corriger ses informations
+let editMode = false;
+function newVisit() { editMode = false; navigate('s-new-visit'); }
+function editVisit() { editMode = true; navigate('s-new-visit'); }
+function renderNewVisit() {
+  document.getElementById('nv-title').textContent = editMode ? `Visite n°${curVisit.numero} – informations` : 'Nouvelle visite';
+  document.getElementById('nv-submit').textContent = editMode ? 'Enregistrer' : 'Démarrer la visite';
+  document.getElementById('nv-numero-row').style.display = editMode ? 'block' : 'none';
+  if (editMode) {
+    const v = curVisit;
+    document.getElementById('carry-card').style.display = 'none';
+    document.getElementById('nv-numero').value = v.numero;
+    document.getElementById('nv-date').value = v.date;
+    document.getElementById('nv-auditeur').value = v.auditeur || '';
+    document.getElementById('nv-meteo').value = v.meteo || '';
+    document.getElementById('nv-temp').value = v.temp ?? '';
+    document.getElementById('nv-hygro').value = v.hygro ?? '';
+    selectedTravaux = [...(v.travaux || [])];
+    renderTravauxChips();
+    return;
+  }
+  const lv = lastVisit(curOp);
+  document.getElementById('nv-date').value = today();
+  document.getElementById('nv-auditeur').value = lv ? lv.auditeur : (localStorage.getItem('lastAuditeur') || '');
+  document.getElementById('nv-meteo').value = '';
+  document.getElementById('nv-temp').value = ''; document.getElementById('nv-hygro').value = '';
+  selectedTravaux = lv ? [...(lv.travaux || [])] : [];
+  renderTravauxChips();
+  const carryCard = document.getElementById('carry-card');
+  if (lv) {
+    const n = openRemarks(lv).length;
+    carryCard.style.display = 'block';
+    document.getElementById('nv-carry').checked = n > 0;
+    document.getElementById('nv-carry-label').innerHTML = `Reprendre les <strong>${n}</strong> remarque(s) ouverte(s) de la visite n°${esc(lv.numero)} du ${esc(fmtDate(lv.date))}`;
+  } else carryCard.style.display = 'none';
+}
+// Remarques encore ouvertes d'une visite : [{ key, r }]
+function openRemarks(v) {
+  const out = [];
+  Object.entries(v.items || {}).forEach(([key, data]) => getRemarks(data).forEach(r => {
+    if ((hasText(r) || r.status) && (OPEN_STATUSES.includes(r.status) || r.urgent)) out.push({ key, r });
+  }));
+  return out;
+}
+async function submitVisit() {
+  const date = document.getElementById('nv-date').value;
+  const auditeur = document.getElementById('nv-auditeur').value.trim();
+  if (!date || !auditeur) { toast('Remplissez les champs obligatoires (*)'); return; }
+  const temp = document.getElementById('nv-temp').value, hygro = document.getElementById('nv-hygro').value;
+  if (editMode) {
+    const v = curVisit;
+    const num = Math.max(1, Math.round(Number(document.getElementById('nv-numero').value) || v.numero));
+    if (num !== v.numero && curOp.visits.some(x => x !== v && Number(x.numero) === num)) { toast(`Le n°${num} est déjà utilisé par une autre visite`, 4000); return; }
+    // Les remarques constatées à cette visite (created = null) suivent la nouvelle date automatiquement.
+    // Une remarque reprise dont la date de constat devient celle de la visite est traitée comme constatée à cette visite.
+    Object.values(v.items).forEach(d => getRemarks(d).forEach(r => { if (r.created === date && r.created !== v.date) r.created = null; }));
+    Object.assign(v, { numero: num, date, auditeur, meteo: document.getElementById('nv-meteo').value,
+      temp: temp !== '' ? Math.max(-20, Math.min(50, Number(temp))) : null,
+      hygro: hygro !== '' ? Math.max(0, Math.min(100, Number(hygro))) : null,
+      travaux: [...selectedTravaux] });
+    await saveOp();
+    editMode = false;
+    showScreen('s-cats');
+    toast('Informations de la visite mises à jour');
+    return;
+  }
+  const lv = lastVisit(curOp);
+  const v = { id: uid('v_'), numero: curOp.visits.reduce((m, x) => Math.max(m, Number(x.numero) || 0), 0) + 1, date, auditeur,
+              meteo: document.getElementById('nv-meteo').value,
+              temp: temp ? Math.max(-20, Math.min(50, Number(temp))) : null, hygro: hygro ? Math.max(0, Math.min(100, Number(hygro))) : null,
+              travaux: [...selectedTravaux], createdAt: new Date().toISOString(), items: {}, photos: {} };
+  let n = 0;
+  if (lv && document.getElementById('nv-carry').checked) {
+    openRemarks(lv).forEach(({ key, r }) => {
+      if (!v.items[key]) { v.items[key] = { remarks: [] }; if (lv.items[key].entreprises) v.items[key].entreprises = [...lv.items[key].entreprises]; }
+      v.items[key].remarks.push({ id: r.id || uid('r_'), constat: r.constat || '', action: r.action || '', created: r.created || lv.date,
+                                  status: r.status || null, urgent: !!r.urgent, marche: r.marche || null });
+      n++;
+    });
+  }
+  curOp.visits.push(v);
+  localStorage.setItem('lastAuditeur', auditeur);
+  await saveOp();
+  curVisit = v;
+  showScreen('s-cats');
+  if (n) toast(n + ' remarque(s) reprise(s) de la visite n°' + lv.numero, 4000);
+}
+async function deleteVisit() {
+  if (!confirm(`Supprimer définitivement la visite n°${curVisit.numero} du ${fmtDate(curVisit.date)} et ses photos ?`)) return;
+  const photos = Object.values(curVisit.photos || {}).flat();
+  curOp.visits = curOp.visits.filter(x => x !== curVisit);
+  await saveOp();
+  for (const p of photos) { try { await removeAt(p); } catch {} }
+  curVisit = null;
+  showScreen('s-op');
+  toast('Visite supprimée');
 }
 
-// ── Items ────────────────────────────────────────────────
-function renderItems() {
-  const a    = audits[currentAudit];
-  const cat  = CATS.find(c => c.id === currentCatId);
-  const entreprises = loadEntreprises();
-  const container = document.getElementById('items-list');
-  container.innerHTML = '';
-
-  cat.items.forEach((item, i) => {
-    const key    = currentCatId + '_' + i;
-    const data   = (a.items  || {})[key] || {};
-    const photos = (a.photos || {})[key] || [];
-    const selectedEntr = data.entreprises || [];
-
-    const block = document.createElement('div');
-    block.className = 'item-block';
-    block.id = 'item-' + key;
-
-    // Titre + sous-titre
-    const title = document.createElement('div');
-    title.className = 'item-title';
-    title.textContent = item.t;
-    block.appendChild(title);
-    if (item.sub) {
-      const sub = document.createElement('div');
-      sub.className = 'sub-item';
-      sub.textContent = '↳ ' + item.sub;
-      block.appendChild(sub);
-    }
-
-    // Boutons statut
-    const statusRow = document.createElement('div');
-    statusRow.className = 'status-row';
-    STATUSES.forEach(s => {
-      const btn = document.createElement('button');
-      btn.className = 'status-btn' + (data.status === s.v ? ' s-' + s.v : '');
-      btn.textContent = s.l;
-      btn.onclick = () => setStatus(key, s.v);
-      statusRow.appendChild(btn);
-    });
-    block.appendChild(statusRow);
-
-    // Chips entreprises
-    if (entreprises.length) {
-      const entrLabel = document.createElement('label');
-      entrLabel.textContent = 'Entreprise(s) responsable(s)';
-      block.appendChild(entrLabel);
-      const entrRow = document.createElement('div');
-      entrRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;margin-bottom:10px';
-      entreprises.forEach(e => {
-        const sel = selectedEntr.includes(e.name);
-        const chip = document.createElement('span');
-        chip.style.cssText = `display:inline-block;background:${sel ? safeColor(e.color) : '#fff'};color:${sel ? '#fff' : safeColor(e.color)};border:2px solid ${safeColor(e.color)};border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif`;
-        chip.textContent = e.name;
-        chip.onclick = () => toggleEntreprise(key, e.name);
-        entrRow.appendChild(chip);
-      });
-      block.appendChild(entrRow);
-    }
-
-    // Remarques
-    const remarquesLabel = document.createElement('label');
-    remarquesLabel.textContent = 'Remarques';
-    block.appendChild(remarquesLabel);
-    const textarea = document.createElement('textarea');
-    textarea.placeholder = 'Observations, constats...';
-    textarea.rows = 2;
-    textarea.value = data.note || '';
-    textarea.oninput = () => setNote(key, textarea.value);
-    block.appendChild(textarea);
-
-    // Photos
-    const photoHeader = document.createElement('div');
-    photoHeader.style.cssText = 'margin-top:10px';
-    const photoRow = document.createElement('div');
-    photoRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:6px';
-    const photoCount = document.createElement('span');
-    photoCount.style.cssText = 'font-size:12px;color:var(--muted);font-weight:700';
-    photoCount.textContent = 'PHOTOS (' + photos.length + ')';
-    const photoBtn = document.createElement('button');
-    photoBtn.style.cssText = 'background:var(--teal-light);border:1px solid var(--teal-mid);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--teal-dark);font-family:Lato,sans-serif;font-weight:700';
-    photoBtn.textContent = '+ Photo';
-    photoBtn.onclick = () => triggerPhoto(key);
-    photoRow.append(photoCount, photoBtn);
-    const grid = document.createElement('div');
-    grid.className = 'photo-grid';
-    grid.id = 'photos-' + key;
-    photos.forEach((fn, pi) => {
-      const img = document.createElement('img');
-      img.className = 'photo-thumb';
-      img.id = `th-${key}-${pi}`;
-      img.alt = '';
-      img.onclick = () => openViewer(key, pi);
-      grid.appendChild(img);
-    });
-    photoHeader.append(photoRow, grid);
-    block.appendChild(photoHeader);
-    container.appendChild(block);
-
-    // Chargement asynchrone des miniatures
-    photos.forEach((fn, pi) => loadThumb(key, pi, fn));
+// ── Visite : catégories ──────────────────────────────────
+function renderCats() {
+  const v = curVisit;
+  document.getElementById('cat-screen-title').textContent = `${curOp.nom} – V${v.numero}`;
+  document.getElementById('visit-info').innerHTML = `<strong style="color:var(--text)">Visite n°${esc(v.numero)}</strong> · ${esc(fmtDate(v.date))} · ${esc(v.auditeur)}${meteoLineOf(v) ? ' · ' + esc(meteoLineOf(v)) : ''}`;
+  const td = document.getElementById('travaux-display');
+  if (v.travaux && v.travaux.length) {
+    td.style.display = 'block';
+    document.getElementById('travaux-display-chips').innerHTML = v.travaux.map(t => `<span style="display:inline-block;background:var(--teal);color:#fff;border-radius:20px;padding:4px 12px;font-size:12px;margin:3px;font-weight:700">${esc(t)}</span>`).join('');
+  } else td.style.display = 'none';
+  const list = document.getElementById('cat-list'); list.innerHTML = '';
+  visibleCats(v).forEach(({ cat, items }) => {
+    const st = catStats(v, cat, items);
+    const pct = Math.round(st.done / st.total * 100);
+    const card = el('div'); card.className = 'list-card';
+    card.onclick = () => { currentCatId = cat.id; navigate('s-items'); };
+    card.innerHTML = `<div class="cat-icon" style="background:${safeColor(cat.color)}">${esc(cat.abbr)}</div>
+      <div class="cat-info"><div class="cat-title">${esc(cat.label)}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>${statBadge(st)}`;
+    list.appendChild(card);
   });
 }
 
-async function loadThumb(key, pi, fn) {
-  const img = document.getElementById(`th-${key}-${pi}`);
-  if (!img) return;
-  const d = await readAsDataURL(fn);
-  if (d && img) img.src = d;
-}
+// ── Visite : points ──────────────────────────────────────
+function renderItems() {
+  const v = curVisit;
+  const cat = curOp.checklist.find(c => c.id === currentCatId);
+  if (!cat) return;
+  document.getElementById('items-title').textContent = cat.label;
+  const marches = curOp.marches.filter(m => !m.archived);
+  const container = document.getElementById('items-list');
+  const scrollY = window.scrollY;
+  container.innerHTML = '';
 
-async function setStatus(key, val) {
-  const a = audits[currentAudit];
-  if (!a.items[key]) a.items[key] = {};
-  a.items[key].status = a.items[key].status === val ? null : val;
-  await saveAudits();
-  renderItems();
-  renderCats();
-}
-async function setNote(key, val) {
-  const a = audits[currentAudit];
-  if (!a.items[key]) a.items[key] = {};
-  a.items[key].note = val;
-  await saveAudits();
-}
-async function toggleEntreprise(key, val) {
-  const a = audits[currentAudit];
-  if (!a.items[key]) a.items[key] = {};
-  if (!a.items[key].entreprises) a.items[key].entreprises = [];
-  const idx = a.items[key].entreprises.indexOf(val);
-  if (idx >= 0) a.items[key].entreprises.splice(idx, 1);
-  else a.items[key].entreprises.push(val);
-  await saveAudits();
-  renderItems();
+  visibleItems(cat, v).forEach(item => {
+    const key = itemKey(cat, item);
+    const data = v.items[key] || {};
+    const photos = (v.photos || {})[key] || [];
+    const block = el('div'); block.className = 'item-block';
+
+    const title = el('div', null, item.t); title.className = 'item-title'; block.appendChild(title);
+    if (item.sub) { const s = el('div', null, '↳ ' + item.sub); s.className = 'sub-item'; block.appendChild(s); }
+    if (data.entreprises) block.appendChild(el('div', 'font-size:12px;color:var(--muted);margin-bottom:6px', 'Entreprises (ancienne saisie) : ' + data.entreprises.join(', ')));
+
+    let rlist = getRemarks(data);
+    if (!rlist.length) rlist = [newRemark()];
+    rlist.forEach((rm, ri) => {
+      const m = marcheOf(rm.marche);
+      const rbox = el('div'); rbox.className = 'remark';
+      rbox.style.borderLeftColor = rm.urgent ? '#c62828' : m.color;
+
+      if (isPrevious(rm, v)) rbox.appendChild(el('div', 'font-size:11px;font-weight:700;color:#6b8a90;margin-bottom:6px', 'Remarque reprise – constatée le ' + fmtDate(rm.created)));
+
+      const statusRow = el('div'); statusRow.className = 'status-row';
+      STATUSES.forEach(s => {
+        const b = el('button', null, s.l); b.className = 'status-btn' + (rm.status === s.v ? ' s-' + s.v : '');
+        b.onclick = () => setStatus(key, ri, s.v); statusRow.appendChild(b);
+      });
+      rbox.appendChild(statusRow);
+
+      if (marches.length || rm.marche) {
+        const mRow = el('div'); mRow.className = 'marche-row';
+        const opts = [TOUS, ...marches.map(x => marcheOf(x.id))];
+        if (rm.marche && !opts.find(o => o.id === rm.marche)) opts.push(m);
+        opts.forEach(mm => {
+          const sel = (mm.id || null) === (rm.marche || null);
+          const chip = el('span', `border-color:${mm.color};background:${sel ? mm.color : '#fff'};color:${sel ? '#fff' : mm.color}`, mm.name);
+          chip.className = 'marche-chip';
+          chip.onclick = () => setMarche(key, ri, mm.id || null);
+          mRow.appendChild(chip);
+        });
+        rbox.appendChild(mRow);
+      }
+
+      const ta = el('textarea', `color:${m.color}`);
+      ta.id = 'rm-' + key + '-' + ri; ta.rows = 2; ta.placeholder = 'Constat'; ta.value = rm.constat || '';
+      ta.oninput = () => setRemarkField(key, ri, 'constat', ta.value); ta.onblur = () => flushSave();
+      rbox.appendChild(ta);
+      const ac = el('textarea', `color:${m.color};margin-top:6px;font-weight:700`);
+      ac.rows = 1; ac.placeholder = '→ Action à mener (facultatif)'; ac.value = rm.action || '';
+      ac.oninput = () => setRemarkField(key, ri, 'action', ac.value); ac.onblur = () => flushSave();
+      rbox.appendChild(ac);
+
+      const act = el('div', 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px');
+      const dLab = el('span', 'font-size:12px;color:var(--muted);font-weight:700', 'Constaté le');
+      const dIn = el('input', 'width:auto;flex:0 0 auto;padding:5px 8px;font-size:13px'); dIn.type = 'date'; dIn.value = rm.created || v.date;
+      dIn.onchange = () => setRemarkDate(key, ri, dIn.value).then(renderItems);
+      const urg = el('button', 'border:2px solid #c62828;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:Lato,sans-serif;background:' + (rm.urgent ? '#c62828' : '#fff') + ';color:' + (rm.urgent ? '#fff' : '#c62828'), rm.urgent ? 'Urgent' : 'Marquer urgent');
+      urg.type = 'button'; urg.onclick = () => toggleUrgent(key, ri);
+      act.append(dLab, dIn, urg);
+      if (rlist.length > 1 || hasText(rm) || rm.status) {
+        const del = el('button', 'margin-left:auto', 'Supprimer'); del.className = 'btn-small-danger'; del.type = 'button';
+        del.onclick = () => deleteRemark(key, ri); act.appendChild(del);
+      }
+      rbox.appendChild(act);
+      block.appendChild(rbox);
+    });
+    const addRem = el('button', null, '+ Ajouter une remarque'); addRem.className = 'btn-small'; addRem.type = 'button';
+    addRem.onclick = () => addRemark(key);
+    block.appendChild(addRem);
+
+    const pw = el('div', 'margin-top:12px');
+    const pr = el('div', 'display:flex;justify-content:space-between;align-items:center;margin-bottom:6px');
+    pr.appendChild(el('span', 'font-size:12px;color:var(--muted);font-weight:700', 'PHOTOS (' + photos.length + ')'));
+    const pb = el('button', null, '+ Photo'); pb.className = 'btn-small'; pb.onclick = () => triggerPhoto(key);
+    pr.appendChild(pb);
+    const grid = el('div'); grid.className = 'photo-grid';
+    photos.forEach((p, pi) => {
+      const img = el('img'); img.className = 'photo-thumb'; img.alt = ''; img.id = `th-${key}-${pi}`;
+      img.onclick = () => openViewer(key, pi); grid.appendChild(img);
+    });
+    const dh = el('div', null, 'Astuce : glissez des images ici depuis votre explorateur de fichiers.'); dh.className = 'drop-hint';
+    pw.append(pr, grid, dh); block.appendChild(pw);
+
+    // Glisser-déposer d'images sur le point (PC)
+    const isFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+    block.addEventListener('dragover', e => { if (!isFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; block.classList.add('drop-over'); });
+    block.addEventListener('dragleave', e => { if (!block.contains(e.relatedTarget)) block.classList.remove('drop-over'); });
+    block.addEventListener('drop', e => {
+      if (!isFiles(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      block.classList.remove('drop-over');
+      addPhotoFiles(key, [...e.dataTransfer.files]);
+    });
+    container.appendChild(block);
+    photos.forEach((p, pi) => loadThumb(key, pi, p));
+  });
+  if (currentScreen === 's-items') window.scrollTo(0, scrollY);
 }
 
 // ── Photos ───────────────────────────────────────────────
+const _thumbCache = new Map();
+async function loadThumb(key, pi, path) {
+  const img = document.getElementById(`th-${key}-${pi}`);
+  if (!img) return;
+  if (!_thumbCache.has(path)) { const d = await readDataURL(path); if (!d) return; _thumbCache.set(path, d); }
+  img.src = _thumbCache.get(path);
+}
 function triggerPhoto(key) { currentPhotoKey = key; document.getElementById('photo-menu').style.display = 'block'; }
 function closePhotoMenu() { document.getElementById('photo-menu').style.display = 'none'; }
-
 async function handlePhotos(e) {
   const files = Array.from(e.target.files);
-  const a = audits[currentAudit];
-  if (!a.photos[currentPhotoKey]) a.photos[currentPhotoKey] = [];
-  for (const f of files) {
-    // Vérification type MIME
-    if (!f.type.startsWith('image/')) { toast('Fichier non supporté : ' + f.name); continue; }
-    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().slice(0, 5);
-    const fn  = `photo_${a.id}_${currentPhotoKey}_${Date.now()}_${Math.random().toString(36).slice(2,6)}.${ext}`;
-    await writeFile(fn, f);
-    a.photos[currentPhotoKey].push(fn);
-  }
-  await saveAudits();
-  renderItems();
-  toast(files.length + ' photo(s) ajoutée(s)');
   e.target.value = '';
+  await addPhotoFiles(currentPhotoKey, files);
 }
-
+// Allègement à l'import : la plus grande dimension est ramenée à 1600 px (visionneuse plein écran ;
+// les exports descendent ensuite à 600 px), en JPEG qualité 0,8. Une photo déjà légère est gardée telle quelle.
+// Une image que le navigateur ne sait pas lire (HEIC sur PC, par exemple) est elle aussi gardée telle quelle.
+const PHOTO_MAX_PX = 1600, PHOTO_QUALITY = 0.8, PHOTO_KEEP_BYTES = 700 * 1024;
+async function prepareImage(file) {
+  const ext0 = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'jpg';
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { return { blob: file, ext: ext0, reduced: false }; }
+  const big = Math.max(bmp.width, bmp.height);
+  if (big <= PHOTO_MAX_PX && file.size <= PHOTO_KEEP_BYTES) { bmp.close && bmp.close(); return { blob: file, ext: ext0, reduced: false }; }
+  const k = Math.min(1, PHOTO_MAX_PX / big);
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);   // fond blanc pour les PNG transparents
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close && bmp.close();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', PHOTO_QUALITY));
+  if (!blob || blob.size >= file.size) return { blob: file, ext: ext0, reduced: false };
+  return { blob, ext: 'jpg', reduced: true, saved: file.size - blob.size };
+}
+// Ajout de photos à un point (bouton « + Photo » ou glisser-déposer)
+async function addPhotoFiles(key, files) {
+  if (!curVisit || !files.length) return;
+  const v = curVisit;
+  if (!v.photos[key]) v.photos[key] = [];
+  let n = 0, skipped = 0, saved = 0;
+  if (files.length > 1) toast(`Préparation de ${files.length} photos…`, 10000);
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) { skipped++; continue; }
+    const { blob, ext, saved: s = 0 } = await prepareImage(f);
+    const path = `${curOp.folder}/photo_V${v.numero}_${key}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+    try { await writeFileAt(path, blob); v.photos[key].push(path); n++; saved += s; }
+    catch (err) { toast('Erreur photo : ' + err.message, 5000); }
+  }
+  await saveOp(); renderItems();
+  const mo = saved / 1048576;
+  toast(n + ' photo(s) ajoutée(s)' + (mo >= 0.1 ? ` — ${mo.toFixed(1).replace('.', ',')} Mo économisés` : '')
+        + (skipped ? ` — ${skipped} fichier(s) ignoré(s) (pas une image)` : ''), skipped || mo >= 0.1 ? 4000 : 2500);
+}
+// Une image lâchée hors d'un point ne doit pas remplacer l'application dans l'onglet
+window.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+window.addEventListener('drop', e => {
+  if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return;
+  e.preventDefault();
+  if (currentScreen === 's-items') toast('Déposez les images sur un point de contrôle');
+});
 async function openViewer(key, idx) {
-  const a  = audits[currentAudit];
-  const fn = a.photos[key][idx];
-  const d  = await readAsDataURL(fn);
-  document.getElementById('viewer-img').src = d || '';
+  const p = curVisit.photos[key][idx];
+  document.getElementById('viewer-img').src = _thumbCache.get(p) || await readDataURL(p) || '';
   document.getElementById('viewer-del').onclick = () => removePhoto(key, idx);
   document.getElementById('photo-viewer').style.display = 'flex';
 }
 function closeViewer() { document.getElementById('photo-viewer').style.display = 'none'; }
-
 async function removePhoto(key, idx) {
   if (!confirm('Supprimer cette photo ?')) return;
-  audits[currentAudit].photos[key].splice(idx, 1);
-  await saveAudits();
-  closeViewer();
-  renderItems();
-  toast('Photo supprimée');
+  const p = curVisit.photos[key].splice(idx, 1)[0];
+  await saveOp();
+  try { await removeAt(p); _thumbCache.delete(p); } catch {}
+  closeViewer(); renderItems(); toast('Photo supprimée');
 }
 
-// ── Summary ──────────────────────────────────────────────
-function renderSummary() {
-  const a   = audits[currentAudit];
-  const st  = getStats(a);
-  const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
-  const sl  = {C:'badge-ok', NC:'badge-ko', AM:'badge-warn', NV:'badge-na', NN:'badge-na'};
-  const ll  = {C:'Conforme', NC:'Non conforme', AM:'À améliorer', NV:'Non vérifié', NN:'Non concerné'};
-  let meteoLine = a.meteo || '';
-  if (a.temp  != null) meteoLine += (meteoLine ? ' · ' : '') + a.temp  + '°C';
-  if (a.hygro != null) meteoLine += (meteoLine ? ' · ' : '') + a.hygro + '% HR';
+// ── Urgences ─────────────────────────────────────────────
+function urgentList(v) {
+  const out = [];
+  curOp.checklist.forEach(cat => cat.items.forEach(it => {
+    getRemarks(v.items[itemKey(cat, it)]).forEach(r => {
+      if (!r.urgent || !hasText(r)) return;
+      const m = marcheOf(r.marche);
+      const c = (r.constat || '').replace(/\s*\n+\s*/g, ' ').trim().replace(/[.\s]+$/, '');
+      const a = (r.action || '').replace(/\s*\n+\s*/g, ' ').trim().replace(/[.\s]+$/, '');
+      out.push({ color: m.color, text: `${cat.label} – ${it.t} : ${c}${a ? (c ? ' → ' : '→ ') + a : ''}${r.marche ? ' (' + m.name + ')' : ''}${isPrevious(r, v) ? ' — constaté le ' + fmtDate(r.created) : ''}.` });
+    });
+  }));
+  return out;
+}
+async function copyUrgent() {
+  const list = urgentList(curVisit);
+  const text = list.map(u => '• ' + u.text).join('\n');
+  const html = '<ul>' + list.map(u => `<li style="color:${u.color}">${esc(u.text)}</li>`).join('') + '</ul>';
+  try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]); toast('Liste copiée'); }
+  catch { try { await navigator.clipboard.writeText(text); toast('Liste copiée'); } catch { toast('Copie impossible : sélectionnez le texte à la main'); } }
+}
 
+// ── Actions demandées aux entreprises (.txt) ─────────────
+// Remarques ayant une « action à mener », hors Conforme et Non concerné (action levée ou sans objet)
+function actionItems(v) {
+  const out = [];
+  curOp.checklist.forEach(cat => cat.items.forEach(it => getRemarks(v.items[itemKey(cat, it)]).forEach(r => {
+    const a = (r.action || '').trim();
+    if (a && r.status !== 'C' && r.status !== 'NN') out.push({ cat, it, r, a });
+  })));
+  return out;
+}
+function actionsText(v) {
+  const flat = t => String(t || '').replace(/\s*\n+\s*/g, ' ').trim();
+  const items = actionItems(v);
+  const L = [`${curOp.nom} – Compte rendu de visite n°${v.numero} du ${fmtDate(v.date)}`,
+             `Actions demandées aux entreprises : ${items.length}`, ''];
+  if (!items.length) { L.push('Aucune action demandée lors de cette visite.'); return L.join('\r\n'); }
+  // Regroupement par marché quand des marchés sont utilisés (« Tous » en premier), urgences en tête de chaque groupe
+  const groups = new Map();
+  items.forEach(x => { const k = x.r.marche || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+  const byMarche = [...groups.keys()].some(Boolean);
+  const keys = [...groups.keys()].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : marcheOf(a).name.localeCompare(marcheOf(b).name)));
+  keys.forEach(k => {
+    if (byMarche) { const t = k ? marcheOf(k).name : 'Tous les marchés'; L.push(t.toUpperCase(), '-'.repeat(Math.min(60, t.length))); }
+    groups.get(k).sort((x, y) => (y.r.urgent ? 1 : 0) - (x.r.urgent ? 1 : 0)).forEach(({ cat, it, r, a }) => {
+      const flags = [r.urgent ? 'URGENT' : null, STATUS_LABEL[r.status] || null, isPrevious(r, v) ? 'constaté le ' + fmtDate(r.created) : null].filter(Boolean);
+      L.push(`- ${cat.label} – ${it.t}${flags.length ? ' [' + flags.join(', ') + ']' : ''}`);
+      if (flat(r.constat)) L.push(`  Constat : ${flat(r.constat)}`);
+      L.push(`  Action : ${flat(a)}`, '');
+    });
+  });
+  return L.join('\r\n');
+}
+async function exportActions() {
+  await flushSave();
+  const v = curVisit;
+  const text = actionsText(v);
+  const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });   // BOM : accents corrects dans le Bloc-notes
+  const name = `Actions_${slug(curOp.nom)}_V${v.numero}_${v.date}.txt`;
+  try { await writeFileAt(`${curOp.folder}/${name}`, blob); } catch {}
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a'); link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast(actionItems(v).length + ' action(s) exportée(s)', 3500);
+}
+
+// ── Récapitulatif ────────────────────────────────────────
+const ST_FG = {C:'#1e6e35', NC:'#b71c1c', AM:'#b85c00', NV:'#546e7a', NN:'#78909c'};
+const ST_BG = {C:'#e6f4ea', NC:'#fdecea', AM:'#fff4e0', NV:'#f5f7f8', NN:'#f5f7f8'};
+function remarkHtml(r, v, small) {
+  const m = marcheOf(r.marche);
+  const fs = small ? 12 : 13;
+  const tags = [
+    r.status ? `<span style="display:inline-block;background:${ST_BG[r.status]};color:${ST_FG[r.status]};padding:2px 8px;border-radius:4px;font-size:${small ? 11 : 12}px;font-weight:700">${STATUS_LABEL[r.status]}</span>` : '',
+    r.urgent ? `<span style="display:inline-block;background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700">URGENT</span>` : '',
+    r.marche ? `<span style="font-size:11px;font-weight:700;color:${m.color}">${esc(m.name)}</span>` : '',
+  ].filter(Boolean).join(' ');
+  return `<div style="margin-top:8px">
+    ${tags ? `<div style="margin-bottom:3px">${tags}</div>` : ''}
+    ${(r.constat || '').trim() ? `<div style="font-size:${fs}px;line-height:1.5;color:${m.color};white-space:pre-wrap">${esc(r.constat)}</div>` : ''}
+    ${(r.action || '').trim() ? `<div style="font-size:${fs}px;line-height:1.5;color:${m.color};font-weight:700;white-space:pre-wrap">→ ${esc(r.action)}</div>` : ''}
+    ${isPrevious(r, v) ? `<div style="font-size:11px;color:#6b8a90;font-style:italic">Rappel – constaté le ${esc(fmtDate(r.created))}</div>` : ''}
+  </div>`;
+}
+function meteoLineOf(v) {
+  let s = v.meteo || '';
+  if (v.temp  != null) s += (s ? ' · ' : '') + v.temp + ' °C';
+  if (v.hygro != null) s += (s ? ' · ' : '') + 'Humidité : ' + v.hygro + ' %';
+  return s;
+}
+function renderSummary() {
+  const v = curVisit;
+  const st = getStats(v);
+  const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+  const meteo = meteoLineOf(v);
   let html = `<div class="card" style="text-align:center;padding:20px">
     <div style="width:68px;height:68px;border-radius:50%;border:3px solid var(--teal);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--teal);margin:0 auto 12px">${pct}%</div>
-    <div style="font-weight:700;font-size:16px">${esc(a.chantier)}</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(a.date)} · ${esc(a.auditeur)}</div>
-    ${meteoLine ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(meteoLine)}</div>` : ''}
-    ${a.travaux && a.travaux.length ? `<div style="margin-top:10px">${a.travaux.map(t => `<span style="display:inline-block;background:var(--teal);color:#fff;border-radius:20px;padding:3px 10px;font-size:11px;margin:2px;font-weight:700">${esc(t)}</span>`).join('')}</div>` : ''}
+    <div style="font-weight:700;font-size:16px">${esc(curOp.nom)}</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Visite n°${esc(v.numero)} · ${esc(fmtDate(v.date))} · ${esc(v.auditeur)}</div>
+    ${meteo ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(meteo)}</div>` : ''}
     <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
       <div style="background:#e6f4ea;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:700;color:#1e6e35">${st.done}</div><div style="font-size:11px;color:#555">renseignés</div></div>
       <div style="background:#fdecea;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:700;color:#b71c1c">${st.nc}</div><div style="font-size:11px;color:#555">non conformes</div></div>
       <div style="background:#fff4e0;border-radius:8px;padding:10px"><div style="font-size:20px;font-weight:700;color:#b85c00">${st.am}</div><div style="font-size:11px;color:#555">à améliorer</div></div>
+    </div></div>`;
+  const urg = urgentList(v);
+  html += `<div class="card" style="border:2px solid #c62828;background:#fff8f8">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <span style="font-weight:700;font-size:14px;color:#c62828">Points urgents (${urg.length})</span>
+      ${urg.length ? '<button class="btn-small" style="margin-left:auto" onclick="copyUrgent()">Copier pour un mail</button>' : ''}
     </div>
-  </div>`;
-
-  html += CATS.map(cat => {
-    const cst  = getCatStats(a, cat.id);
-    const rows = cat.items.map((item, i) => {
-      const key  = cat.id + '_' + i;
-      const data = (a.items  || {})[key] || {};
-      const phot = (a.photos || {})[key] || [];
-      if (!data.status && !data.note && !phot.length) return '';
-      const entr = (data.entreprises || []).map(n => `<span style="font-size:11px;font-weight:700;color:var(--teal)">${esc(n)}</span>`).join(' · ');
+    ${urg.length ? `<ul style="margin:0;padding-left:20px;font-size:13px;line-height:1.5;user-select:text">${urg.map(u => `<li style="margin-bottom:4px;color:${u.color}">${esc(u.text)}</li>`).join('')}</ul>`
+      : '<div style="font-size:13px;color:var(--muted)">Aucune remarque urgente. Utilisez « Marquer urgent » sur une remarque pour l\'ajouter ici.</div>'}</div>`;
+  html += visibleCats(v).map(({ cat, items }) => {
+    const rows = items.map(it => {
+      const key = itemKey(cat, it), data = v.items[key] || {}, phot = (v.photos || {})[key] || [];
+      const rems = exportRemarks(data);
+      if (!rems.length && !phot.length) return '';
       return `<div style="padding:10px 0;border-bottom:0.5px solid #f0f0f0">
-        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
-          <div style="font-size:13px;font-weight:700;flex:1">${esc(item.t)}</div>
-          ${data.status ? `<span class="badge ${sl[data.status]}">${ll[data.status]}</span>` : ''}
-        </div>
-        ${entr ? `<div style="margin-top:3px">${entr}</div>` : ''}
-        ${data.note ? `<div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(data.note)}</div>` : ''}
+        <div style="font-size:13px;font-weight:700">${esc(it.t)}</div>
+        ${data.entreprises ? `<div style="font-size:11px;color:var(--muted)">Entreprises : ${esc(data.entreprises.join(', '))}</div>` : ''}
+        ${rems.map(r => remarkHtml(r, v, true)).join('')}
         ${phot.length ? `<div style="font-size:11px;color:var(--teal);margin-top:4px;font-weight:700">${phot.length} photo(s)</div>` : ''}
       </div>`;
-    }).filter(Boolean).join('');
+    }).join('');
     return `<div class="card">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:28px;height:28px;border-radius:6px;background:${CAT_COLORS[cat.id]};color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">${esc(cat.abbr)}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <div style="width:28px;height:28px;border-radius:6px;background:${safeColor(cat.color)};color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">${esc(cat.abbr)}</div>
         <span style="font-weight:700;font-size:14px">${esc(cat.label)}</span>
-        <span style="margin-left:auto" class="badge ${cst.nc>0?'badge-ko':cst.am>0?'badge-warn':'badge-pending'}">${cst.nc>0?cst.nc+' NC':cst.am>0?cst.am+' AM':cst.done+'/'+cst.total}</span>
-      </div>
-      ${rows || '<div style="font-size:13px;color:var(--muted)">Aucun item renseigné</div>'}
-    </div>`;
+        <span style="margin-left:auto">${statBadge(catStats(v, cat, items))}</span>
+      </div>${rows || '<div style="font-size:13px;color:var(--muted)">Aucun point renseigné</div>'}</div>`;
   }).join('');
   document.getElementById('summary-content').innerHTML = html;
 }
+function usedMarches(v) {
+  const ids = new Set();
+  Object.values(v.items || {}).forEach(d => exportRemarks(d).forEach(r => { if (r.marche) ids.add(r.marche); }));
+  return [...ids].map(id => marcheOf(id));
+}
+function fileBase(v) { return `Rapport_${slug(curOp.nom)}_V${v.numero}_${v.date}`; }
 
 // ── Export Word ──────────────────────────────────────────
 async function exportWord() {
-  const a = audits[currentAudit];
+  await flushSave();
   if (!window.docx) {
     toast('Chargement de la librairie Word…', 4000);
-    await new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'https://unpkg.com/docx@8.5.0/build/index.umd.js';
-      s.onload = res;
-      s.onerror = () => rej(new Error('Impossible de charger la librairie docx.js. Vérifiez votre connexion internet.'));
-      document.head.appendChild(s);
-    }).catch(err => { toast('Erreur : ' + err.message, 6000); throw err; });
+    try {
+      await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://unpkg.com/docx@8.5.0/build/index.umd.js';
+        s.onload = res; s.onerror = () => rej(new Error('Impossible de charger la librairie docx.js. Vérifiez votre connexion internet.'));
+        document.head.appendChild(s);
+      });
+    } catch (err) { toast('Erreur : ' + err.message, 6000); return; }
   }
-  if (!window.docx) { toast('Librairie Word non disponible.', 6000); return; }
-
   toast('Génération du document Word…', 8000);
-
-  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
-          ImageRun, AlignmentType, WidthType, BorderStyle, ShadingType, VerticalAlign } = window.docx;
-
-  async function compressPhoto(arrayBuffer) {
-    return new Promise(resolve => {
-      const url = URL.createObjectURL(new Blob([arrayBuffer]));
-      const img = new Image();
-      img.onload = () => {
-        const MAX = 600;
-        let w = img.naturalWidth, h = img.naturalHeight;
-        if (w > MAX || h > MAX) { const r = Math.min(MAX/w, MAX/h); w = Math.round(w*r); h = Math.round(h*r); }
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        c.toBlob(b => b.arrayBuffer().then(buf => resolve({ buf, w, h })), 'image/jpeg', 0.60);
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
-      img.src = url;
-    });
-  }
-
-  const NO_B  = { style: BorderStyle.NONE, size: 0 };
-  const NOOP  = { top: NO_B, bottom: NO_B, left: NO_B, right: NO_B };
-  const THIN  = { style: BorderStyle.SINGLE, size: 4, color: 'DDE3E5' };
-  const CELL  = { top: THIN, bottom: THIN, left: THIN, right: THIN };
-  const ll    = { C:'Conforme', NC:'Non conforme', AM:'À améliorer', NV:'Non vérifié', NN:'Non concerné' };
+  try {
+    const blob = await buildWordBlob(curOp, curVisit, window.docx, async p => (await readFileAt(p)).arrayBuffer());
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = fileBase(curVisit) + '.docx'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Document Word téléchargé.', 3500);
+  } catch (e) { console.error(e); toast('Erreur pendant la génération du Word : ' + e.message, 6000); }
+}
+async function compressPhoto(arrayBuffer) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(new Blob([arrayBuffer]));
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 600;
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > MAX || h > MAX) { const r = Math.min(MAX / w, MAX / h); w = Math.round(w * r); h = Math.round(h * r); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b.arrayBuffer().then(buf => resolve({ buf, w, h })), 'image/jpeg', 0.60);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+// Règles d'affichage Word : marges de cellule portées par le tableau (jamais par une cellule teintée),
+// pas de cellule fusionnée, pas de ligne à hauteur imposée → pas de filet blanc dans les cellules colorées.
+async function buildWordBlob(op, v, D, readPhoto, compress = compressPhoto) {
+  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun,
+          WidthType, BorderStyle, ShadingType, VerticalAlign, TableLayoutType,
+          Header, Footer, PageNumber, TabStopType, AlignmentType } = D;
+  const hex = c => safeColor(c, '#000000').replace('#', '');
+  const NO_B = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+  const NOOP = { top: NO_B, bottom: NO_B, left: NO_B, right: NO_B, insideHorizontal: NO_B, insideVertical: NO_B };
+  const THIN = { style: BorderStyle.SINGLE, size: 4, color: 'DDE3E5' };
+  const GRID = { top: THIN, bottom: THIN, left: THIN, right: THIN, insideHorizontal: THIN, insideVertical: THIN };
+  const fill = c => ({ type: ShadingType.CLEAR, color: 'auto', fill: c });
   const badgeBg = { C:'E6F4EA', NC:'FDECEA', AM:'FFF4E0', NV:'F5F7F8', NN:'F5F7F8' };
   const badgeFg = { C:'1E6E35', NC:'B71C1C', AM:'B85C00', NV:'546E7A', NN:'78909C' };
-
-  function makeBadge(status) {
-    if (!status) return new Paragraph({ text: '' });
-    return new Table({
-      width: { size: 40, type: WidthType.PERCENTAGE }, borders: NOOP,
-      rows: [new TableRow({ children: [new TableCell({
-        shading: { type: ShadingType.SOLID, color: badgeBg[status] },
-        borders: NOOP,
-        margins: { top: 60, bottom: 60, left: 120, right: 120 },
-        children: [new Paragraph({ alignment: AlignmentType.CENTER,
-          children: [new TextRun({ text: ll[status], bold: true, size: 18, color: badgeFg[status] })] })]
-      })]})],
-    });
-  }
-
+  const NBSP = ' ', DXA = WidthType.DXA;
+  const W_PAGE = 9026, W_LEFT = 3610, W_RIGHT = W_PAGE - W_LEFT;
+  const mOf = id => marcheOf(id, op);
   const children = [];
-  let meteoLine = a.meteo || '';
-  if (a.temp  != null) meteoLine += (meteoLine ? ' · ' : '') + a.temp  + ' °C';
-  if (a.hygro != null) meteoLine += (meteoLine ? ' · ' : '') + 'Humidité : ' + a.hygro + ' %';
 
-  // Bandeau en-tête
   children.push(new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE }, borders: NOOP,
-    rows: [new TableRow({ children: [new TableCell({
-      shading: { type: ShadingType.SOLID, color: '006878' }, borders: NOOP,
-      margins: { top: 300, bottom: 300, left: 400, right: 400 },
-      children: [
-        new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'RAPPORT DE VISITE', size: 18, color: 'B2D8E0', allCaps: true })] }),
-        new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: a.chantier, bold: true, size: 44, color: 'FFFFFF' })] }),
-        ...(a.adresse ? [new Paragraph({ children: [new TextRun({ text: a.adresse, size: 20, color: 'D0EBF0' })] })] : []),
-      ]
-    })]})],
+    width: { size: W_PAGE, type: DXA }, columnWidths: [W_PAGE], layout: TableLayoutType.FIXED,
+    borders: NOOP, margins: { top: 280, bottom: 280, left: 360, right: 360 },
+    rows: [new TableRow({ children: [new TableCell({ width: { size: W_PAGE, type: DXA }, shading: fill('046A88'), borders: NOOP, children: [
+      new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: `RAPPORT DE VISITE N°${v.numero}`, size: 18, color: 'B2D8E0' })] }),
+      new Paragraph({ spacing: { after: op.adresse ? 80 : 0 }, children: [new TextRun({ text: op.nom, bold: true, size: 44, color: 'FFFFFF' })] }),
+      ...(op.adresse ? [new Paragraph({ children: [new TextRun({ text: op.adresse, size: 20, color: 'D0EBF0' })] })] : []),
+    ] })] })],
   }));
-  children.push(new Paragraph({ text: '', spacing: { after: 160 } }));
+  children.push(new Paragraph({ spacing: { after: 160 }, children: [] }));
 
-  // Tableau infos
+  const meteo = meteoLineOf(v);
   const infoRows = [
-    ['Date de visite', a.date,            'Auditeur',    a.auditeur],
-    ['Adresse', a.adresse || '—',         'Météo',       meteoLine || '—'],
-    ['Travaux en cours', a.travaux?.length ? a.travaux.join(', ') : '—', 'Généré le', new Date().toLocaleDateString('fr-FR')],
+    ['Date de visite', fmtDate(v.date), 'Auditeur', v.auditeur],
+    ['Visite', 'n°' + v.numero, 'Météo', meteo || '—'],
+    ['Travaux en cours', v.travaux?.length ? v.travaux.join(', ') : '—', 'Généré le', new Date().toLocaleDateString('fr-FR')],
   ];
+  const W4 = [1800, 2713, 1800, 2713];
   children.push(new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE }, borders: CELL,
+    width: { size: W_PAGE, type: DXA }, columnWidths: W4, layout: TableLayoutType.FIXED,
+    borders: GRID, margins: { top: 80, bottom: 80, left: 120, right: 120 },
     rows: infoRows.map(row => new TableRow({ children: row.map((cell, i) => new TableCell({
-      width: { size: 25, type: WidthType.PERCENTAGE },
-      shading: i % 2 === 0 ? { type: ShadingType.SOLID, color: 'E8F4F6' } : undefined,
-      borders: CELL,
-      margins: { top: 80, bottom: 80, left: 120, right: 120 },
+      width: { size: W4[i], type: DXA }, ...(i % 2 === 0 ? { shading: fill('E8F4F6') } : {}),
       children: [new Paragraph({ children: [new TextRun({ text: String(cell ?? ''), bold: i % 2 === 0, size: 20 })] })]
-    }))})),
+    })) })),
   }));
-  children.push(new Paragraph({ text: '', spacing: { after: 320 } }));
 
-  const entreprisesList = loadEntreprises();
-
-  for (const cat of CATS) {
-    const catItems = [];
-    for (let i = 0; i < cat.items.length; i++) {
-      const key  = cat.id + '_' + i;
-      const data = (a.items  || {})[key] || {};
-      const pf   = (a.photos || {})[key] || [];
-      if (!data.status && !data.note && !pf.length) continue;
-      catItems.push({ i, key, data, photoFiles: pf });
-    }
-    if (!catItems.length) continue;
-
-    children.push(new Paragraph({
-      spacing: { before: 400, after: 0 },
-      children: [new TextRun({ text: cat.label.toUpperCase(), bold: true, size: 22, color: '006878' })],
-    }));
-
-    const tableRows = [];
-    tableRows.push(new TableRow({
-      tableHeader: true,
-      children: [new TableCell({
-        columnSpan: 2, width: { size: 100, type: WidthType.PERCENTAGE },
-        shading: { type: ShadingType.SOLID, color: '006878' },
-        borders: NOOP,
-        margins: { top: 100, bottom: 100, left: 200, right: 200 },
-        children: [new Paragraph({ children: [
-          new TextRun({ text: 'Point examiné  ·  Statut  ·  Remarques', bold: true, color: 'FFFFFF', size: 20 }),
-          new TextRun({ text: '          ', size: 20 }),
-          new TextRun({ text: 'Photos', bold: true, color: 'FFFFFF', size: 20 }),
-        ]})],
-      })],
-    }));
-
-    for (const { i, key, data, photoFiles } of catItems) {
-      const item = cat.items[i];
-      const entreprises = (data.entreprises || []).map(name => {
-        const found = entreprisesList.find(e => e.name === name);
-        return { name, color: found ? found.color.replace('#','') : '006878' };
-      });
-
-      const leftContent = [
-        new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: item.t, bold: true, size: 20 })] }),
-        ...(item.sub ? [new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: item.sub, italics: true, size: 18, color: '6B8A90' })] })] : []),
-        makeBadge(data.status),
-        ...entreprises.map(e => new Paragraph({
-          spacing: { before: 60, after: 0 },
-          children: [new TextRun({ text: '▌ ' + e.name, bold: true, size: 18, color: e.color })]
-        })),
-        ...(data.note ? [new Paragraph({ spacing: { before: 80 }, children: [new TextRun({ text: data.note, size: 20, color: '333333' })] })] : []),
-      ];
-
-      const rightContent = [];
-      for (const fn of photoFiles) {
-        try {
-          const fh  = await dirHandle.getFileHandle(fn);
-          const buf = await (await fh.getFile()).arrayBuffer();
-          const compressed = await compressPhoto(buf);
-          if (!compressed) continue;
-          const isLandscape = compressed.w >= compressed.h;
-          let dispW, dispH;
-          if (isLandscape) {
-            const r = Math.min(1, 320 / compressed.w);
-            dispW = Math.round(compressed.w * r); dispH = Math.round(compressed.h * r);
-          } else {
-            const r = Math.min(1, 240 / compressed.h);
-            dispW = Math.round(compressed.w * r); dispH = Math.round(compressed.h * r);
-          }
-          rightContent.push(new Paragraph({
-            spacing: { before: 60, after: 80 },
-            children: [new ImageRun({ data: compressed.buf, transformation: { width: dispW, height: dispH }, type: 'jpg' })],
-          }));
-        } catch(e) { /* photo inaccessible */ }
-      }
-      if (!rightContent.length) rightContent.push(new Paragraph({ text: '' }));
-
-      tableRows.push(new TableRow({ children: [
-        new TableCell({ width: { size: 40, type: WidthType.PERCENTAGE }, borders: CELL,
-          margins: { top: 100, bottom: 100, left: 140, right: 140 }, verticalAlign: VerticalAlign.TOP, children: leftContent }),
-        new TableCell({ width: { size: 60, type: WidthType.PERCENTAGE }, borders: CELL,
-          margins: { top: 100, bottom: 100, left: 100, right: 100 }, verticalAlign: VerticalAlign.TOP, children: rightContent }),
-      ]}));
-    }
-    children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: CELL, rows: tableRows }));
+  const used = usedMarches(v);
+  if (used.length) {
+    const runs = [new TextRun({ text: 'Couleur des remarques par marché : ', bold: true, size: 18 }), new TextRun({ text: 'Tous', bold: true, size: 18, color: '000000' })];
+    used.forEach(m => runs.push(new TextRun({ text: '  ·  ', size: 18, color: '999999' }), new TextRun({ text: m.name, bold: true, size: 18, color: hex(m.color) })));
+    children.push(new Paragraph({ spacing: { before: 200 }, children: runs }));
   }
+  children.push(new Paragraph({ spacing: { after: 200 }, children: [] }));
 
-  const blob = await Packer.toBlob(new Document({
+  for (const cat of op.checklist) {
+    const rowsData = cat.items.map(it => ({ it, key: itemKey(cat, it) }))
+      .filter(({ key }) => reportRemarks(v.items[key]).length || ((v.photos || {})[key] || []).length);
+    if (!rowsData.length) continue;
+    children.push(new Paragraph({ keepNext: true, spacing: { before: 360, after: 80 },
+      children: [new TextRun({ text: cat.label.toUpperCase(), bold: true, size: 22, color: '046A88' })] }));
+    const hcell = (text, w) => new TableCell({ width: { size: w, type: DXA }, shading: fill('046A88'), verticalAlign: VerticalAlign.CENTER,
+      children: [new Paragraph({ children: [new TextRun({ text, bold: true, color: 'FFFFFF', size: 20 })] })] });
+    const tableRows = [new TableRow({ tableHeader: true, children: [hcell('Point examiné · Remarques', W_LEFT), hcell('Photos', W_RIGHT)] })];
+
+    for (const { it, key } of rowsData) {
+      const data = v.items[key] || {};
+      const left = [new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: it.t, bold: true, size: 20 })] })];
+      if (it.sub) left.push(new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.sub, italics: true, size: 16, color: '6B8A90' })] }));
+      if (data.entreprises) left.push(new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: 'Entreprises : ' + data.entreprises.join(', '), size: 16, color: '6B8A90' })] }));
+      reportRemarks(data).forEach(r => {
+        const m = mOf(r.marche), col = hex(m.color), tags = [];
+        const sep = () => { if (tags.length) tags.push(new TextRun({ text: ' ', size: 19 })); };
+        if (r.status) tags.push(new TextRun({ text: NBSP + STATUS_LABEL[r.status] + NBSP, bold: true, size: 19, color: badgeFg[r.status], shading: fill(badgeBg[r.status]) }));
+        if (r.urgent) { sep(); tags.push(new TextRun({ text: NBSP + 'URGENT' + NBSP, bold: true, size: 19, color: 'FFFFFF', shading: fill('C62828') })); }
+        if (r.marche) { sep(); tags.push(new TextRun({ text: m.name, bold: true, size: 17, color: col })); }
+        if (tags.length) left.push(new Paragraph({ spacing: { before: 120, after: 40 }, children: tags }));
+        const para = (txt, extra) => {
+          const lines = String(txt || '').trim().split(/\r?\n/);
+          if (!lines.join('').trim()) return;
+          left.push(new Paragraph({ spacing: { before: tags.length || extra.after ? 0 : 120, after: 20 },
+            children: lines.map((l, li) => new TextRun({ text: (li === 0 && extra.prefix ? extra.prefix : '') + l, size: 20, color: col, bold: !!extra.bold, break: li ? 1 : 0 })) }));
+        };
+        para(r.constat, {});
+        para(r.action, { prefix: '→ ', bold: true, after: (r.constat || '').trim() });
+        if (isPrevious(r, v)) left.push(new Paragraph({ spacing: { after: 20 }, children: [new TextRun({ text: 'Rappel – constaté le ' + fmtDate(r.created), italics: true, size: 16, color: '6B8A90' })] }));
+      });
+      const imgs = [];
+      for (const p of ((v.photos || {})[key] || [])) {
+        try { const c = await compress(await readPhoto(p)); if (c) imgs.push(c); } catch (e) { /* photo inaccessible */ }
+      }
+      // Une photo : grande. Plusieurs : deux par ligne (cadre de 166 px), pour ne pas étirer la ligne sur plusieurs pages
+      const fit = (c, box) => { const k = Math.min(1, box / Math.max(c.w, c.h)); return { width: Math.round(c.w * k), height: Math.round(c.h * k) }; };
+      const img = (c, t) => new ImageRun({ data: c.buf, transformation: t, type: 'jpg' });
+      const right = [];
+      if (imgs.length === 1) {
+        const c = imgs[0], k = c.w >= c.h ? Math.min(1, 320 / c.w) : Math.min(1, 240 / c.h);
+        right.push(new Paragraph({ children: [img(c, { width: Math.round(c.w * k), height: Math.round(c.h * k) })] }));
+      } else {
+        for (let i = 0; i < imgs.length; i += 2) {
+          const runs = [img(imgs[i], fit(imgs[i], 166))];
+          if (imgs[i + 1]) runs.push(new TextRun({ text: ' ', size: 16 }), img(imgs[i + 1], fit(imgs[i + 1], 166)));
+          right.push(new Paragraph({ spacing: { after: 60 }, children: runs }));
+        }
+      }
+      if (!right.length) right.push(new Paragraph({ children: [] }));
+      // Ligne insécable si elle tient sur une page (évite les restes isolés en haut de page)
+      const textLen = reportRemarks(data).reduce((n, r) => n + (r.constat || '').length + (r.action || '').length + 60, it.t.length);
+      const photoCm = imgs.length === 1 ? 8.5 : Math.ceil(imgs.length / 2) * 4.6;
+      const leftCm = textLen / 45 * 0.45;
+      tableRows.push(new TableRow({ cantSplit: Math.max(photoCm, leftCm) < 10, children: [
+        new TableCell({ width: { size: W_LEFT, type: DXA }, verticalAlign: VerticalAlign.TOP, children: left }),
+        new TableCell({ width: { size: W_RIGHT, type: DXA }, verticalAlign: VerticalAlign.TOP, children: right }),
+      ] }));
+    }
+    children.push(new Table({ width: { size: W_PAGE, type: DXA }, columnWidths: [W_LEFT, W_RIGHT], layout: TableLayoutType.FIXED,
+      borders: GRID, margins: { top: 100, bottom: 100, left: 140, right: 140 }, rows: tableRows }));
+  }
+  // En-tête : tableau sans fond (logo | opération et visite), filet canard dessous
+  const logoBytes = Uint8Array.from(atob(LOGO_B64), ch => ch.charCodeAt(0));
+  const LOGO_H = 46, LOGO_W = Math.round(LOGO_H * LOGO_RATIO);
+  const header = new Header({ children: [
+    new Table({ width: { size: W_PAGE, type: DXA }, columnWidths: [2400, W_PAGE - 2400], layout: TableLayoutType.FIXED,
+      borders: { ...NOOP, bottom: { style: BorderStyle.SINGLE, size: 6, color: '046A88' } }, margins: { top: 0, bottom: 80, left: 0, right: 0 },
+      rows: [new TableRow({ children: [
+        new TableCell({ width: { size: 2400, type: DXA }, verticalAlign: VerticalAlign.BOTTOM,
+          children: [new Paragraph({ children: [new ImageRun({ data: logoBytes, transformation: { width: LOGO_W, height: LOGO_H }, type: 'png' })] })] }),
+        new TableCell({ width: { size: W_PAGE - 2400, type: DXA }, verticalAlign: VerticalAlign.BOTTOM, children: [
+          new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: op.nom, bold: true, size: 16, color: '046A88' })] }),
+          new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: `Compte rendu de visite n°${v.numero} – ${fmtDate(v.date)}`, size: 16, color: '6F6F6F' })] }),
+        ] }),
+      ] })] }),
+    new Paragraph({ spacing: { after: 0 }, children: [] }),
+  ] });
+  const footer = new Footer({ children: [new Paragraph({
+    tabStops: [{ type: TabStopType.CENTER, position: Math.round(W_PAGE / 2) }, { type: TabStopType.RIGHT, position: W_PAGE }],
+    children: [
+      new TextRun({ text: 'Interne', bold: true, size: 16, color: '6F6F6F' }),
+      new TextRun({ children: ['\t', `${op.nom} – Visite n°${v.numero}`], size: 16, color: '6F6F6F' }),
+      new TextRun({ children: ['\tPage ', PageNumber.CURRENT, '/', PageNumber.TOTAL_PAGES], size: 16, color: '6F6F6F' }),
+    ] })] });
+  return Packer.toBlob(new Document({
     styles: { default: { document: { run: { font: 'Lato' } } } },
-    sections: [{ children }],
+    sections: [{ properties: { page: { margin: { top: 1700, bottom: 1300, left: 1440, right: 1440, header: 560, footer: 560 } } },
+                 headers: { default: header }, footers: { default: footer }, children }],
   }));
-  const url  = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url; link.download = `Rapport_${a.chantier.replace(/[^a-zA-Z0-9]/g,'_')}_${a.date}.docx`;
-  link.click();
-  URL.revokeObjectURL(url);
-  toast('Document Word téléchargé.', 3500);
 }
 
 // ── Export HTML ──────────────────────────────────────────
 async function exportReport() {
-  const a  = audits[currentAudit];
+  await flushSave();
+  const v = curVisit, op = curOp;
   toast('Génération du rapport…', 6000);
-  const ll = {C:'Conforme', NC:'Non conforme', AM:'À améliorer', NV:'Non vérifié', NN:'Non concerné'};
-  const cl = {C:'#1e6e35', NC:'#b71c1c', AM:'#b85c00', NV:'#546e7a', NN:'#78909c'};
-  const bg = {C:'#e6f4ea', NC:'#fdecea', AM:'#fff4e0', NV:'#f5f7f8', NN:'#f5f7f8'};
-  const st = getStats(a);
-  const entreprisesList = loadEntreprises();
-  let meteoLine = a.meteo || '';
-  if (a.temp  != null) meteoLine += (meteoLine ? ' · ' : '') + a.temp  + ' °C';
-  if (a.hygro != null) meteoLine += (meteoLine ? ' · ' : '') + 'Humidité : ' + a.hygro + ' %';
-
+  const st = getStats(v), meteo = meteoLineOf(v), used = usedMarches(v);
+  const td = 'padding:9px 12px;border:1px solid #dde3e5';
   let body = `
-  <div style="background:#006878;padding:32px 36px;margin-bottom:28px">
-    <div style="font-size:11px;color:rgba(255,255,255,.6);margin-bottom:6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700">Rapport de visite</div>
-    <h1 style="color:#fff;font-size:24px;margin-bottom:4px;font-weight:700">${esc(a.chantier)}</h1>
-    <div style="color:rgba(255,255,255,.75);font-size:14px">${esc(a.adresse || '')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:6px;margin-bottom:18px;border-bottom:1px solid #046A88">
+    <img src="data:image/png;base64,${LOGO_B64}" alt="AREP – Management de projet AMO" style="height:36px;width:auto">
+    <div style="font-size:11px;color:#6f6f6f;text-align:right"><strong style="color:#046A88">${esc(op.nom)}</strong><br>Compte rendu de visite n°${esc(v.numero)} – ${esc(fmtDate(v.date))} · Interne</div>
+  </div>
+  <div style="background:#046A88;padding:32px 36px;margin-bottom:28px">
+    <div style="font-size:11px;color:rgba(255,255,255,.6);margin-bottom:6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700">Rapport de visite n°${esc(v.numero)}</div>
+    <h1 style="color:#fff;font-size:24px;margin-bottom:4px;font-weight:700">${esc(op.nom)}</h1>
+    <div style="color:rgba(255,255,255,.75);font-size:14px">${esc(op.adresse || '')}</div>
   </div>
   <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:13px">
-    <tr>
-      <td style="padding:9px 12px;border:1px solid #dde3e5;font-weight:700;background:#f0f4f5;width:22%">Date de visite</td>
-      <td style="padding:9px 12px;border:1px solid #dde3e5;width:28%">${esc(a.date)}</td>
-      <td style="padding:9px 12px;border:1px solid #dde3e5;font-weight:700;background:#f0f4f5;width:22%">Auditeur</td>
-      <td style="padding:9px 12px;border:1px solid #dde3e5">${esc(a.auditeur)}</td>
-    </tr>
-    ${meteoLine ? `<tr><td style="padding:9px 12px;border:1px solid #dde3e5;font-weight:700;background:#f0f4f5">Conditions météo</td><td style="padding:9px 12px;border:1px solid #dde3e5" colspan="3">${esc(meteoLine)}</td></tr>` : ''}
-    ${a.travaux && a.travaux.length ? `<tr><td style="padding:9px 12px;border:1px solid #dde3e5;font-weight:700;background:#f0f4f5">Travaux en cours</td><td style="padding:9px 12px;border:1px solid #dde3e5" colspan="3">${esc(a.travaux.join(', '))}</td></tr>` : ''}
-    <tr><td style="padding:9px 12px;border:1px solid #dde3e5;font-weight:700;background:#f0f4f5">Généré le</td><td style="padding:9px 12px;border:1px solid #dde3e5" colspan="3">${new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})}</td></tr>
+    <tr><td style="${td};font-weight:700;background:#f0f4f5;width:22%">Date de visite</td><td style="${td};width:28%">${esc(fmtDate(v.date))}</td>
+        <td style="${td};font-weight:700;background:#f0f4f5;width:22%">Auditeur</td><td style="${td}">${esc(v.auditeur)}</td></tr>
+    ${meteo ? `<tr><td style="${td};font-weight:700;background:#f0f4f5">Conditions météo</td><td style="${td}" colspan="3">${esc(meteo)}</td></tr>` : ''}
+    ${v.travaux && v.travaux.length ? `<tr><td style="${td};font-weight:700;background:#f0f4f5">Travaux en cours</td><td style="${td}" colspan="3">${esc(v.travaux.join(', '))}</td></tr>` : ''}
+    <tr><td style="${td};font-weight:700;background:#f0f4f5">Généré le</td><td style="${td}" colspan="3">${new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' })}</td></tr>
   </table>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin:24px 0 32px">
-    <div style="background:#f0f4f5;border-radius:8px;padding:14px;text-align:center;border:1px solid #dde3e5"><div style="font-size:26px;font-weight:700;color:#006878">${st.done}</div><div style="font-size:11px;color:#6b8a90;margin-top:2px">Items renseignés</div></div>
-    <div style="background:#e6f4ea;border-radius:8px;padding:14px;text-align:center;border:1px solid #c8e6c9"><div style="font-size:26px;font-weight:700;color:#1e6e35">${st.done-st.nc-st.am}</div><div style="font-size:11px;color:#6b8a90;margin-top:2px">Conformes</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin:24px 0 16px">
+    <div style="background:#f0f4f5;border-radius:8px;padding:14px;text-align:center;border:1px solid #dde3e5"><div style="font-size:26px;font-weight:700;color:#046A88">${st.done}</div><div style="font-size:11px;color:#6b8a90;margin-top:2px">Points renseignés</div></div>
+    <div style="background:#e6f4ea;border-radius:8px;padding:14px;text-align:center;border:1px solid #c8e6c9"><div style="font-size:26px;font-weight:700;color:#1e6e35">${st.done - st.nc - st.am}</div><div style="font-size:11px;color:#6b8a90;margin-top:2px">Sans écart</div></div>
     <div style="background:#fff4e0;border-radius:8px;padding:14px;text-align:center;border:1px solid #ffe0b2"><div style="font-size:26px;font-weight:700;color:#b85c00">${st.am}</div><div style="font-size:11px;color:#6b8a90;margin-top:2px">À améliorer</div></div>
     <div style="background:#fdecea;border-radius:8px;padding:14px;text-align:center;border:1px solid #ffcdd2"><div style="font-size:26px;font-weight:700;color:#b71c1c">${st.nc}</div><div style="font-size:11px;color:#6b8a90;margin-top:2px">Non conformes</div></div>
-  </div>`;
-
-  for (const cat of CATS) {
-    let rows = ''; let hasContent = false;
-    for (let i = 0; i < cat.items.length; i++) {
-      const key  = cat.id + '_' + i;
-      const data = (a.items  || {})[key] || {};
-      const pf   = (a.photos || {})[key] || [];
-      if (!data.status && !data.note && !pf.length) continue;
-      hasContent = true;
-
-      let photoHtml = '';
+  </div>
+  ${used.length ? `<div style="font-size:13px;margin-bottom:24px"><strong>Couleur des remarques par marché :</strong> <strong style="color:#000">Tous</strong>${used.map(m => ` · <strong style="color:${m.color}">${esc(m.name)}</strong>`).join('')}</div>` : ''}`;
+  for (const cat of op.checklist) {
+    let rows = '';
+    for (const it of cat.items) {
+      const key = itemKey(cat, it), data = v.items[key] || {}, pf = (v.photos || {})[key] || [];
+      const rems = reportRemarks(data);
+      if (!rems.length && !pf.length) continue;
+      let ph = '';
       if (pf.length) {
-        photoHtml = '<div style="display:flex;flex-wrap:wrap;gap:6px">';
-        for (const fn of pf) {
-          const d = await readAsDataURL(fn);
-          if (d) photoHtml += `<img src="${d}" style="height:160px;width:auto;max-width:100%;object-fit:cover;border-radius:4px;border:1px solid #dde3e5;display:block" alt="">`;
-        }
-        photoHtml += '</div>';
+        ph = `<div class="ph ${pf.length === 1 ? 'one' : ''}">`;
+        for (const p of pf) { const d = await readDataURL(p); if (d) ph += `<img src="${d}" alt="">`; }
+        ph += '</div>';
       }
-
-      const entrHtml = data.entreprises && data.entreprises.length
-        ? `<div style="margin-top:5px;margin-bottom:4px">${data.entreprises.map(name => {
-            const found = entreprisesList.find(e => e.name === name);
-            const color = found ? safeColor(found.color) : '#006878';
-            return `<span style="display:inline-block;background:${color};color:#fff;border-radius:4px;padding:2px 9px;font-size:11px;font-weight:700;margin:2px">${esc(name)}</span>`;
-          }).join('')}</div>` : '';
-
-      const stat = data.status
-        ? `<div style="display:inline-block;background:${bg[data.status]};color:${cl[data.status]};padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;margin-bottom:6px">${ll[data.status]}</div><br>` : '';
-
-      rows += `<tr>
-        <td style="padding:12px 14px;border:1px solid #dde3e5;vertical-align:top;width:35%">
-          <div style="font-weight:700;font-size:13px;color:#1a2a2e">${esc(cat.items[i].t)}</div>
-          ${cat.items[i].sub ? `<div style="font-size:11px;color:#6b8a90;margin-top:3px;line-height:1.4">${esc(cat.items[i].sub)}</div>` : ''}
-          ${stat}${entrHtml}
-          ${data.note ? `<div style="font-size:13px;color:#333;line-height:1.5;margin-top:4px">${esc(data.note)}</div>` : ''}
-        </td>
-        <td style="padding:12px 14px;border:1px solid #dde3e5;vertical-align:top">${photoHtml}</td>
-      </tr>`;
+      rows += `<tr><td style="padding:12px 14px;border:1px solid #dde3e5;vertical-align:top;width:40%">
+          <div style="font-weight:700;font-size:13px;color:#1a2a2e">${esc(it.t)}</div>
+          ${it.sub ? `<div style="font-size:11px;color:#6b8a90;margin-top:3px;line-height:1.4">${esc(it.sub)}</div>` : ''}
+          ${data.entreprises ? `<div style="font-size:11px;color:#6b8a90">Entreprises : ${esc(data.entreprises.join(', '))}</div>` : ''}
+          ${rems.map(r => remarkHtml(r, v, false)).join('')}
+        </td><td style="padding:12px 14px;border:1px solid #dde3e5;vertical-align:top">${ph}</td></tr>`;
     }
-    if (!hasContent) continue;
+    if (!rows) continue;
     body += `<div style="margin-top:32px">
-      <div style="background:#006878;color:#fff;padding:10px 16px;font-weight:700;font-size:13px;letter-spacing:.5px">${esc(cat.label.toUpperCase())}</div>
       <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead><tr style="background:#f0f4f5">
-          <th style="padding:9px 14px;border:1px solid #dde3e5;text-align:left;font-size:11px;color:#6b8a90;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:35%">Point examiné · Statut · Remarques</th>
+        <thead><tr><th colspan="2" style="background:#046A88;color:#fff;padding:10px 16px;font-weight:700;font-size:13px;letter-spacing:.5px;text-align:left">${esc(cat.label.toUpperCase())}</th></tr>
+        <tr style="background:#f0f4f5">
+          <th style="padding:9px 14px;border:1px solid #dde3e5;text-align:left;font-size:11px;color:#6b8a90;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:40%">Point examiné · Remarques</th>
           <th style="padding:9px 14px;border:1px solid #dde3e5;text-align:left;font-size:11px;color:#6b8a90;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Photos</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
+        </tr></thead><tbody>${rows}</tbody></table></div>`;
   }
-
-  const html = `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8">
+  const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<title>Audit ${esc(a.chantier)} – ${esc(a.date)}</title>
-<style>body{font-family:'Lato',Arial,sans-serif;color:#1a2a2e;margin:0 auto;padding:30px;max-width:960px}
+<title>${esc(op.nom)} – Visite n°${esc(v.numero)} – ${esc(fmtDate(v.date))}</title>
+<style>*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ph{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ph.one{grid-template-columns:1fr;max-width:420px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid #dde3e5;display:block}.ph.one img{aspect-ratio:auto}body{font-family:'Lato',Arial,sans-serif;color:#1a2a2e;margin:0 auto;padding:30px;max-width:960px}
 @media print{body{padding:0;max-width:100%}@page{margin:15mm}table{page-break-inside:auto}tr{page-break-inside:avoid}}</style>
 </head><body>${body}
-<div style="margin-top:40px;padding-top:12px;border-top:1px solid #dde3e5;font-size:11px;color:#aaa">
-  Rapport généré le ${new Date().toLocaleDateString('fr-FR')} — Audit Environnemental Chantier
-</div></body></html>`;
-
-  const fname = `Rapport_${a.chantier.replace(/[^a-zA-Z0-9]/g,'_')}_${a.date}.html`;
-  await writeFile(fname, new Blob([html], { type: 'text/html;charset=utf-8' }));
-  toast('Rapport sauvegardé : ' + fname, 5000);
+<div style="margin-top:40px;padding-top:12px;border-top:1px solid #dde3e5;font-size:11px;color:#aaa">Rapport généré le ${new Date().toLocaleDateString('fr-FR')} — Audit Environnemental Chantier</div></body></html>`;
+  const path = `${op.folder}/${fileBase(v)}.html`;
+  await writeFileAt(path, new Blob([html], { type: 'text/html;charset=utf-8' }));
+  toast('Rapport sauvegardé dans le dossier de l\'opération', 5000);
   const w = window.open('', '_blank');
   if (w) { w.document.write(html); w.document.close(); setTimeout(() => w.print(), 800); }
 }
 
 // ── Divers ───────────────────────────────────────────────
-function dismissInstall() { localStorage.setItem('installDismissed','1'); document.getElementById('install-banner').style.display='none'; }
+function dismissInstall() { localStorage.setItem('installDismissed', '1'); document.getElementById('install-banner').style.display = 'none'; }
 function checkInstallStatus() {
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  const dismissed    = localStorage.getItem('installDismissed');
-  const banner       = document.getElementById('install-banner');
-  if (banner && !isStandalone && !dismissed) banner.style.display = 'block';
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (!standalone && !localStorage.getItem('installDismissed')) document.getElementById('install-banner').style.display = 'block';
 }
 
-// ── Init ─────────────────────────────────────────────────
-document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+// ── Démarrage ────────────────────────────────────────────
 const sn = localStorage.getItem('folderName');
 if (sn) document.getElementById('folder-name').textContent = sn;
-history.replaceState({ n: 0 }, '', null);
-history.pushState({ n: 1 }, '', null);
+history.replaceState({}, '', null);
+history.pushState({}, '', null);
 try {
-  if (!('showDirectoryPicker' in window)) {
-    showScreen('s-compat');
-  } else {
-    const savedName = localStorage.getItem('folderName');
-    if (savedName) {
-      const el = document.getElementById('setup-prev');
-      el.style.display = 'block';
-      el.textContent = 'Dossier précédent : ' + savedName;
-    }
+  if (!('showDirectoryPicker' in window)) showScreen('s-compat');
+  else {
+    if (sn) { const e = document.getElementById('setup-prev'); e.style.display = 'block'; e.textContent = 'Dossier précédent : ' + sn; }
     showScreen('s-setup');
   }
-} catch(e) {
-  console.error('Init error:', e);
-  showScreen('s-setup');
-}
+} catch (e) { console.error('Init error:', e); showScreen('s-setup'); }
 </script>
 </body>
 </html>
